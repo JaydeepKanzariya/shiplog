@@ -90,14 +90,14 @@ export default async function PostsPage({ searchParams }: PageProps<"/dashboard/
             <li key={post.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
               <div className="min-w-0 flex-1 basis-60">
                 <h2 className="text-xl wrap-anywhere">
-                  <Link href={`/dashboard/posts/${post.id}/edit`} className="hover:underline">
+                  <Link href={`/dashboard/posts/${post.id}/edit`} className="flex min-h-11 items-center hover:underline">
                     {post.title}
                   </Link>
                 </h2>
-                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                   <PostTypeBadge type={post.type} />
-                  <span>{post.product.name}</span>
-                  {post.version && <span className="font-mono wrap-anywhere">{post.version}</span>}
+                  <span className="min-w-0 wrap-anywhere">{post.product.name}</span>
+                  {post.version && <span className="min-w-0 font-mono wrap-anywhere">{post.version}</span>}
                   <span>
                     {post.status === "PUBLISHED" && post.publishedAt
                       ? `Published ${formatDate(post.publishedAt)}`

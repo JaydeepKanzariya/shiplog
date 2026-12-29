@@ -37,11 +37,11 @@ export default async function DashboardPage() {
               <div className="min-w-0 flex-1">
                 <Link
                   href={`/dashboard/feedback?product=${item.product.slug}`}
-                  className="font-medium wrap-anywhere hover:underline"
+                  className="flex min-h-11 items-center font-medium wrap-anywhere hover:underline"
                 >
                   {item.title}
                 </Link>
-                <p className="text-sm text-muted">{item.product.name}</p>
+                <p className="text-sm text-muted wrap-anywhere">{item.product.name}</p>
               </div>
               <FeedbackStatusBadge status={item.status} />
             </li>

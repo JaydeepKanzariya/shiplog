@@ -15,7 +15,7 @@ export function RoadmapCard({ item }: { item: RoadmapItem }) {
       </h3>
       <p className="mt-2 line-clamp-3 text-muted wrap-anywhere">{item.description}</p>
       <p className="mt-4 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
-        <span>{item.product.name}</span>
+        <span className="min-w-0 wrap-anywhere">{item.product.name}</span>
         <span className="tabular-nums text-signal">
           {item.upvoteCount} {item.upvoteCount === 1 ? "vote" : "votes"}
         </span>

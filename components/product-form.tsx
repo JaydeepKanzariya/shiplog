@@ -13,7 +13,7 @@ export function ProductForm() {
 
   return (
     <form ref={formRef} action={action} className="grid gap-4">
-      <FormField name="name" label="Name" state={state} maxLength={60} />
+      <FormField name="name" label="Name" state={state} maxLength={60} autoComplete="off" />
       <FormField name="description" label="Description" state={state} maxLength={300} rows={3} />
       <FormField
         name="websiteUrl"

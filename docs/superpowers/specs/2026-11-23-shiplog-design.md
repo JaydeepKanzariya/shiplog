@@ -153,14 +153,15 @@ app/
 ├─ (admin)/                                Route group — management
 │  └─ dashboard/
 │     ├─ layout.tsx                        Sidebar layout, dynamic = 'force-dynamic' for every dashboard page
-│     ├─ page.tsx                          /dashboard (stats overview)
-│     ├─ loading.tsx
-│     ├─ posts/
-│     │  ├─ page.tsx                       /dashboard/posts
-│     │  ├─ new/page.tsx                   /dashboard/posts/new
-│     │  └─ [id]/edit/page.tsx             /dashboard/posts/abc123/edit
-│     ├─ feedback/page.tsx                 /dashboard/feedback (inbox)
-│     └─ products/page.tsx                 /dashboard/products
+│     ├─ (lists)/                          Route group, so loading.tsx skips the post form pages
+│     │  ├─ loading.tsx
+│     │  ├─ page.tsx                       /dashboard (stats overview)
+│     │  ├─ posts/page.tsx                 /dashboard/posts
+│     │  ├─ feedback/page.tsx              /dashboard/feedback (inbox)
+│     │  └─ products/page.tsx              /dashboard/products
+│     └─ posts/
+│        ├─ new/page.tsx                   /dashboard/posts/new
+│        └─ [id]/edit/page.tsx             /dashboard/posts/abc123/edit, outside loading.tsx so it can 404
 └─ api/v1/ …                               see §8
 public/
 └─ widget.js                               Embeddable script (vanilla JS)
@@ -201,7 +202,7 @@ examples/widget-demo/
 
 **Layouts:** root; `(marketing)` with marketing navbar; `(public)` with product navbar; `(docs)/docs` with docs sidebar and no database reads; `(admin)/dashboard` with sidebar. The route groups organise folders without changing URLs.
 
-**Loading and errors:** `loading.tsx` in `/feedback` and `/dashboard` (not on ISR pages, where it would hide prebuilt content until JavaScript runs); `not-found.tsx` at the root and in the post detail folder; `error.tsx` at the root.
+**Loading and errors:** `loading.tsx` in `/feedback` and the dashboard `(lists)` group (not on ISR pages, where it would hide prebuilt content until JavaScript runs); `not-found.tsx` at the root and in the post detail folder; `error.tsx` at the root.
 
 **Metadata:** static `metadata` on static pages; `generateMetadata` on the product, post and docs pages.
 
@@ -299,15 +300,15 @@ Files: `actions/post.actions.ts`, `actions/feedback.actions.ts`, `actions/produc
 | Action | Called from | After success |
 |---|---|---|
 | `createPostAction(prev, formData)` | `PostForm` (new) | revalidate post paths → redirect `/dashboard/posts` |
-| `updatePostAction(id, prev, formData)` | `PostForm` (edit) | revalidate → redirect |
+| `updatePostAction(prev, formData)`, post id in a hidden field | `PostForm` (edit) | refuses to save over a post changed since the form opened; revalidate → redirect |
 | `deletePostAction(id)` | `DeleteButton` | revalidate |
-| `togglePublishAction(id)` | `PublishToggle` | set `publishedAt` on first publish; revalidate |
-| `createProductAction(prev, formData)` | `ProductForm` | revalidate `/dashboard/products`, `/changelog` |
+| `togglePublishAction(id, status)`, the status wanted, so a repeat can't undo it | `PublishToggle` | set `publishedAt` on first publish; revalidate |
+| `createProductAction(prev, formData)` | `ProductForm` | duplicate names are refused; revalidate the public pages and `/dashboard/products` |
 | `submitFeedbackAction(prev, formData)`, product id in a hidden field | `FeedbackForm` on `/feedback/[product]` | revalidate feedback and roadmap paths |
 | `toggleUpvoteAction(feedbackId)` | `UpvoteButton` | reads or creates the `voterId` cookie with `getOrCreateVoterId()`; transaction; revalidate |
 | `updateFeedbackStatusAction(id, status)` | `StatusSelect` in the inbox | revalidate the roadmap (an item moving to "shipped" appears there) |
 
-Forms that use `useActionState` pass ids in hidden fields, not with `.bind()`: in Next 16.5.3 a bound action posted without JavaScript never gets a response. This applies to `updatePostAction` in phase 5 too.
+Forms that use `useActionState` pass ids in hidden fields, not with `.bind()`: in Next 16.5.3 a bound action posted without JavaScript never gets a response. They share `useSafeAction`, which keeps typed text when the connection drops and lets `redirect()` through.
 
 Every action validates with Zod and returns `{ success, errors?, message }` for `useActionState`. Actions never throw raw errors to the client.
 

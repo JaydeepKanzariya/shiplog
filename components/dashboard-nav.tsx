@@ -15,7 +15,7 @@ export function DashboardNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Dashboard" className="flex gap-1 overflow-x-auto p-1 md:sticky md:top-24 md:flex-col">
+    <nav aria-label="Dashboard" className="flex gap-1 overflow-x-auto p-1 [scrollbar-width:none] md:sticky md:top-24 md:flex-col">
       {LINKS.map(({ href, label }) => {
         const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
         return (

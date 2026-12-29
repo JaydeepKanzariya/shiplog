@@ -42,7 +42,7 @@ export function PostForm({ products = [], post }: { products?: { id: string; nam
           <input type="hidden" name="updatedAt" value={post.updatedAt} />
           <p>
             <span className="block font-medium">Product</span>
-            <span className="text-muted">{post.product.name}</span>
+            <span className="text-muted wrap-anywhere">{post.product.name}</span>
           </p>
         </>
       ) : (
