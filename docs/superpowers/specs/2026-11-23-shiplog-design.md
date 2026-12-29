@@ -303,9 +303,11 @@ Files: `actions/post.actions.ts`, `actions/feedback.actions.ts`, `actions/produc
 | `deletePostAction(id)` | `DeleteButton` | revalidate |
 | `togglePublishAction(id)` | `PublishToggle` | set `publishedAt` on first publish; revalidate |
 | `createProductAction(prev, formData)` | `ProductForm` | revalidate `/dashboard/products`, `/changelog` |
-| `submitFeedbackAction(productId, prev, formData)` | `FeedbackForm` on `/feedback/[product]` | revalidate feedback and roadmap paths |
+| `submitFeedbackAction(prev, formData)`, product id in a hidden field | `FeedbackForm` on `/feedback/[product]` | revalidate feedback and roadmap paths |
 | `toggleUpvoteAction(feedbackId)` | `UpvoteButton` | reads or creates the `voterId` cookie with `getOrCreateVoterId()`; transaction; revalidate |
 | `updateFeedbackStatusAction(id, status)` | `StatusSelect` in the inbox | revalidate the roadmap (an item moving to "shipped" appears there) |
+
+Forms that use `useActionState` pass ids in hidden fields, not with `.bind()`: in Next 16.5.3 a bound action posted without JavaScript never gets a response. This applies to `updatePostAction` in phase 5 too.
 
 Every action validates with Zod and returns `{ success, errors?, message }` for `useActionState`. Actions never throw raw errors to the client.
 

@@ -4,6 +4,8 @@ import { FEEDBACK_STATUSES, POST_STATUSES, POST_TYPES } from "./constants";
 const text = (label: string, max: number) =>
   z
     .string({ error: `${label} is required` })
+    // Forms send line breaks as \r\n, but a textarea's maxLength counts them as one character.
+    .overwrite((value) => value.replace(/\r\n/g, "\n"))
     .trim()
     .min(1, `${label} is required`)
     .max(max, `${label} must be ${max} characters or fewer`);
