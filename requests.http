@@ -1,0 +1,17 @@
+# Quick checks with the VS Code "REST Client" extension. Full suite: postman/
+@baseUrl = http://localhost:3000
+
+### Products
+GET {{baseUrl}}/api/v1/products
+
+### Published posts of one product
+GET {{baseUrl}}/api/v1/posts?product=pulse
+
+### Search, including drafts
+GET {{baseUrl}}/api/v1/posts?q=report&status=all
+
+### Feature requests
+GET {{baseUrl}}/api/v1/feedback?product=pulse
+
+### Widget feed
+GET {{baseUrl}}/api/v1/widget/pulse
