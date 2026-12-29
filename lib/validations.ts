@@ -76,3 +76,22 @@ export type PostPatchInput = z.infer<typeof postPatchSchema>;
 export type FeedbackInput = z.infer<typeof feedbackSchema>;
 export type PostQuery = z.infer<typeof postQuerySchema>;
 export type FeedbackQuery = z.infer<typeof feedbackQuerySchema>;
+
+/** Dashboard URLs are typed by hand, so a bad filter is ignored instead of failing the page. */
+const search = z
+  .string()
+  .transform((value) => value.replaceAll("\0", "").trim()) // Postgres can't store a null character
+  .pipe(z.string().max(100))
+  .optional()
+  .catch(undefined);
+
+const slugFilter = z.string().regex(/^[a-z0-9-]+$/).optional().catch(undefined);
+
+export const postFilterSchema = z.object({
+  q: search,
+  product: slugFilter,
+  status: z.enum(POST_STATUSES).optional().catch(undefined),
+  type: z.enum(POST_TYPES).optional().catch(undefined),
+});
+
+export const idSchema = z.string().min(1).max(40);
