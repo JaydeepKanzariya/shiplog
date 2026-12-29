@@ -15,3 +15,8 @@ export function uniqueSlug(base: string, taken: string[]): string {
   for (let n = 2; taken.includes(slug); n++) slug = `${base}-${n}`;
   return slug;
 }
+
+/** False for anything slugify() could not have produced, so odd URLs never reach the database. */
+export function isSlug(value: string): boolean {
+  return /^[a-z0-9-]+$/.test(value);
+}

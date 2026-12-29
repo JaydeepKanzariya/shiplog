@@ -51,7 +51,7 @@ Roles, not hue names. Components use only these.
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
-Badges and status pills use the semantic colour as text on its `-soft` background. Badges: Feature = accent, Improvement = success, Fix = warning, Announcement = signal, Draft = muted with a dashed border. Open and Closed = muted, Planned = accent, In progress = warning, Shipped = success. Always show the text label too.
+Badges and status pills use the semantic colour as text on its `-soft` background. Badges: Feature = accent, Improvement = success, Fix = warning, Announcement = neutral, Draft = muted with a dashed border. Open and Closed = muted, Planned = accent, In progress = warning, Shipped = success. Always show the text label too.
 
 **Colour use:** neutrals carry most of each page. The home hero is one solid ultramarine field with white cards on it. Burnt orange appears only on votes, so it stays distinct from the crimson used for delete and errors. No gradients or glows.
 

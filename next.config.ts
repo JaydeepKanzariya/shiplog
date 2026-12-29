@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+// `cacheComponents` stays off: this app uses the classic `revalidate`,
+// `dynamic` and `generateStaticParams` settings, which it does not support.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
