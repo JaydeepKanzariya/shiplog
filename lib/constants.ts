@@ -15,7 +15,12 @@ export const RESERVED_PRODUCT_SLUGS = [...Object.keys(ROADMAP_STATUS_SLUGS), "cl
 
 export const WIDGET_LIMIT = 5;
 
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+/** Public address of the app, without a trailing slash. Server only: browsers can't read the Vercel variable. */
+export const APP_URL = (
+  process.env.NEXT_PUBLIC_APP_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")
+).replace(/\/+$/, "");
 
 export const NAV_LINKS = [
   { href: "/changelog", label: "Changelog" },

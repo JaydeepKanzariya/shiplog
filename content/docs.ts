@@ -138,6 +138,7 @@ export const DOCS: Doc[] = [
     title: "Install the widget",
     description: "Show your latest updates on any website with one script tag.",
     blocks: [
+      text("The widget script isn’t available yet. Until it is, you can build your own from the feed, as shown in Customize the widget."),
       text("Paste this where the updates should appear. Change `pulse` to your product’s slug."),
       code(`<script src="${APP_URL}/widget.js" data-product="pulse" defer></script>`),
       text("The widget shows the five most recent published updates and links each one to your changelog."),
@@ -152,6 +153,7 @@ export const DOCS: Doc[] = [
     description: "Choose a theme, or build your own from the feed.",
     blocks: [
       heading("Options"),
+      text("These options apply once the widget script is available."),
       table(
         ["Attribute", "Value"],
         [

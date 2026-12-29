@@ -136,14 +136,13 @@ app/
 │  ├─ layout.tsx                           Public navbar (product switcher) + footer
 │  ├─ changelog/
 │  │  ├─ page.tsx                          /changelog
-│  │  ├─ loading.tsx
 │  │  └─ [product]/
 │  │     ├─ page.tsx                       /changelog/pulse
 │  │     └─ [slug]/
 │  │        ├─ page.tsx                    /changelog/pulse/dark-mode-is-here
 │  │        └─ not-found.tsx
 │  ├─ roadmap/[[...status]]/page.tsx       /roadmap, /roadmap/planned, /roadmap/pulse/shipped …
-│  └─ feedback/[product]/page.tsx          /feedback/pulse
+│  └─ feedback/[product]/{page,loading}.tsx /feedback/pulse
 ├─ (docs)/                                 Route group — documentation
 │  └─ docs/
 │     ├─ layout.tsx                        Docs sidebar from content/docs.ts, no database reads
@@ -199,7 +198,7 @@ examples/widget-demo/
 
 **Layouts:** root; `(marketing)` with marketing navbar; `(public)` with product navbar; `(docs)/docs` with docs sidebar and no database reads; `(admin)/dashboard` with sidebar. The route groups organise folders without changing URLs.
 
-**Loading and errors:** `loading.tsx` in `/changelog` and `/dashboard`; `not-found.tsx` at the root and in the post detail folder; `error.tsx` at the root.
+**Loading and errors:** `loading.tsx` in `/feedback` and `/dashboard` (not on ISR pages, where it would hide prebuilt content until JavaScript runs); `not-found.tsx` at the root and in the post detail folder; `error.tsx` at the root.
 
 **Metadata:** static `metadata` on static pages; `generateMetadata` on the product, post and docs pages.
 
