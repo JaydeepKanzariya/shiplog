@@ -131,21 +131,21 @@ Use them for:
 
 | Method | Route | Done |
 |---|---|---|
-| GET / POST | `/api/v1/products` | [ ] |
-| GET / POST | `/api/v1/posts` | [ ] |
-| GET | `/api/v1/posts/[id]` | [ ] |
-| PUT | `/api/v1/posts/[id]` | [ ] |
-| PATCH | `/api/v1/posts/[id]` | [ ] |
-| DELETE | `/api/v1/posts/[id]` | [ ] |
-| GET / POST | `/api/v1/feedback` | [ ] |
-| PATCH / DELETE | `/api/v1/feedback/[id]` | [ ] |
-| GET / OPTIONS | `/api/v1/widget/[product]`: public widget feed with CORS | [ ] |
+| GET / POST | `/api/v1/products` | [x] |
+| GET / POST | `/api/v1/posts` | [x] |
+| GET | `/api/v1/posts/[id]` | [x] |
+| PUT | `/api/v1/posts/[id]` | [x] |
+| PATCH | `/api/v1/posts/[id]` | [x] |
+| DELETE | `/api/v1/posts/[id]` | [x] |
+| GET / POST | `/api/v1/feedback` | [x] |
+| PATCH / DELETE | `/api/v1/feedback/[id]` | [x] |
+| GET / OPTIONS | `/api/v1/widget/[product]`: public widget feed with CORS | [x] |
 
-- [ ] Every response has the same shape `{ success, data | error, message }`
-- [ ] Correct status codes: 200, 201, 204, 400, 404, 409, 500
-- [ ] Invalid JSON and Zod errors return 400
-- [ ] **Prisma** and **Neon PostgreSQL**, with queries only in `lib/data/`
-- [ ] Postman collection committed in `/postman`
+- [x] Every response has the same shape `{ success, data | error, message }`
+- [x] Correct status codes: 200, 201, 204, 400, 404, 409, 500
+- [x] Invalid JSON and Zod errors return 400
+- [x] **Prisma** and **Neon PostgreSQL**, with queries only in `lib/data/`
+- [x] Postman collection committed in `/postman`
 - [ ] `public/widget.js` works against the live API from `examples/widget-demo/index.html`, served from another origin (`npx serve examples/widget-demo -l 4000`)
 
 ### API routes vs Server Actions (the viva answer)

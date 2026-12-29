@@ -39,3 +39,20 @@ export function withCors(response: Response) {
   response.headers.set("Access-Control-Allow-Headers", "Content-Type");
   return response;
 }
+
+/** Wraps a route handler so every thrown error becomes the standard error response. */
+export function route<Context>(handler: (request: Request, context: Context) => Promise<Response>) {
+  return async (request: Request, context: Context) => {
+    try {
+      return await handler(request, context);
+    } catch (error) {
+      return handleApiError(error);
+    }
+  };
+}
+
+/** Query string as an object, ignoring empty values such as `?status=`. */
+export function queryParams(request: Request) {
+  const entries = [...new URL(request.url).searchParams].filter(([, value]) => value !== "");
+  return Object.fromEntries(entries);
+}
