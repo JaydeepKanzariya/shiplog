@@ -94,4 +94,5 @@ export const postFilterSchema = z.object({
   type: z.enum(POST_TYPES).optional().catch(undefined),
 });
 
-export const idSchema = z.string().min(1).max(40);
+/** Record ids are cuids: letters and digits only. */
+export const idSchema = z.string().regex(/^[a-z0-9]{1,40}$/i, "Unknown id");
