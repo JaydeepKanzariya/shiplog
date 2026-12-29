@@ -1,16 +1,18 @@
+import { cache } from "react";
 import { db } from "@/lib/db";
 import { RESERVED_PRODUCT_SLUGS } from "@/lib/constants";
 import { ConflictError, ValidationError } from "@/lib/errors";
-import { slugify } from "@/lib/slug";
+import { isSlug, slugify } from "@/lib/slug";
 import type { ProductInput } from "@/lib/validations";
 
 export function listProducts() {
   return db.product.findMany({ orderBy: { name: "asc" } });
 }
 
-export function getProductBySlug(slug: string) {
-  return db.product.findUnique({ where: { slug } });
-}
+/** Cached per request: a page and its generateMetadata share one query. */
+export const getProductBySlug = cache(async (slug: string) =>
+  isSlug(slug) ? db.product.findUnique({ where: { slug } }) : null,
+);
 
 export async function createProduct(input: ProductInput) {
   const slug = slugify(input.name);

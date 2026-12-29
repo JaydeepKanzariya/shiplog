@@ -1,6 +1,7 @@
+import { cache } from "react";
 import { db } from "@/lib/db";
 import { NotFoundError } from "@/lib/errors";
-import { slugify, uniqueSlug } from "@/lib/slug";
+import { isSlug, slugify, uniqueSlug } from "@/lib/slug";
 import type { PostInput, PostPatchInput, PostQuery, PostReplaceInput } from "@/lib/validations";
 import type { PostStatus } from "@/generated/prisma/client";
 
@@ -32,12 +33,14 @@ export function getPostById(id: string) {
   return db.post.findUnique({ where: { id }, include: withProduct });
 }
 
-export function getPublishedPost(productSlug: string, slug: string) {
+/** Cached per request: a page and its generateMetadata share one query. */
+export const getPublishedPost = cache(async (productSlug: string, slug: string) => {
+  if (!isSlug(productSlug) || !isSlug(slug)) return null;
   return db.post.findFirst({
     where: { slug, status: "PUBLISHED", product: { slug: productSlug } },
     include: withProduct,
   });
-}
+});
 
 export async function createPost(input: PostInput) {
   const product = await db.product.findUnique({ where: { id: input.productId } });

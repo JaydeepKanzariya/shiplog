@@ -14,3 +14,11 @@ export const ROADMAP_STATUS_SLUGS = {
 export const RESERVED_PRODUCT_SLUGS = [...Object.keys(ROADMAP_STATUS_SLUGS), "closed"];
 
 export const WIDGET_LIMIT = 5;
+
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
+export const NAV_LINKS = [
+  { href: "/changelog", label: "Changelog" },
+  { href: "/docs", label: "Docs" },
+  { href: "/about", label: "About" },
+];

@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F5F6F8;  --surface: #FFFFFF;  --surface-2: #EBEDF2;  --border: #D8DBE3;
+  --text: #15171C;  --muted: #50566A;
+  --accent: #2038D6;  --on-accent: #FFFFFF;
+  --signal: #B9400F;  /* votes only */
+  --accent-hover: #182CB0;  --accent-soft: #E9ECFB;  --signal-soft: #FCECE6;
+  --success-soft: #E6F5EC;  --warning-soft: #FBF3E2;  --danger-soft: #FBE8EE;
+  --success: #0F6E3A;  --warning: #855000;  --danger: #B0123F;
+  --hero: #1F35C7;  --on-hero: #FFFFFF;  --hero-muted: #D3D8FF;
 }
-
+.dark {
+  --bg: #0F1013;  --surface: #181A1F;  --surface-2: #21242B;  --border: #30343E;
+  --text: #F0F1F4;  --muted: #A3A9BA;
+  --accent: #93A2FF;  --on-accent: #0F1013;
+  --signal: #FF8552;
+  --accent-hover: #ABB7FF;  --accent-soft: #1E2547;  --signal-soft: #3A211B;
+  --success-soft: #133022;  --warning-soft: #362912;  --danger-soft: #3B1824;
+  --success: #4FD98B;  --warning: #F5BA4A;  --danger: #FF7A9C;
+  --hero: #17268F;  --on-hero: #FFFFFF;  --hero-muted: #C3CAFA;
+}
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-bg: var(--bg);  --color-surface: var(--surface);  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);  --color-text: var(--text);  --color-muted: var(--muted);
+  --color-accent: var(--accent);  --color-on-accent: var(--on-accent);  --color-signal: var(--signal);
+  --color-accent-hover: var(--accent-hover);  --color-accent-soft: var(--accent-soft);  --color-signal-soft: var(--signal-soft);
+  --color-success-soft: var(--success-soft);  --color-warning-soft: var(--warning-soft);  --color-danger-soft: var(--danger-soft);
+  --color-hero: var(--hero);  --color-on-hero: var(--on-hero);  --color-hero-muted: var(--hero-muted);
+  --color-success: var(--success);  --color-warning: var(--warning);  --color-danger: var(--danger);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+@utility card-lift {
+  transition:
+    transform 250ms var(--ease-out),
+    box-shadow 250ms var(--ease-out);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 32px -20px rgb(10 20 90 / 0.4);
+  }
+}
+
+/* Home page: update cards standing in 3D space. The pointer sets --rx and --ry. */
+.release-stage {
+  perspective: 1100px;
+}
+.release-stack {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 64rem) {
+  .release-stack {
+    display: block;
+    position: relative;
+    height: 450px;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--ry, -18deg)) rotateX(var(--rx, 7deg));
+    transition: transform 250ms var(--ease-out);
+  }
+  .release-stack > * {
+    position: absolute;
+    left: 8%;
+    width: 84%;
+  }
+  .release-stack > :nth-child(1) {
+    top: 270px;
+    transform: translateZ(80px);
+  }
+  .release-stack > :nth-child(2) {
+    top: 140px;
+    transform: translateZ(-20px) translateX(20px) scale(0.96);
+  }
+  .release-stack > :nth-child(3) {
+    top: 0;
+    transform: translateZ(-120px) translateX(40px) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .release-stack {
+    transform: none;
+  }
 }
