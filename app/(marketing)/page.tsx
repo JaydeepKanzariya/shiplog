@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/button-link";
 import { ReleaseStack } from "@/components/release-stack";
+import { APP_URL } from "@/lib/constants";
 
 const STEPS = [
   { title: "Publish an update", text: "Write what changed, pick a type and version, and publish. It appears on your public changelog straight away." },
@@ -8,7 +9,7 @@ const STEPS = [
 ];
 
 const SNIPPET = `<script
-  src="https://your-shiplog.app/widget.js"
+  src="${APP_URL}/widget.js"
   data-product="pulse"
   defer
 ></script>`;
@@ -55,11 +56,11 @@ export default function HomePage() {
           <div>
             <h2 className="text-[39px]">Put your updates on any website</h2>
             <p className="mb-7 mt-4 max-w-[52ch] text-muted">
-              One script tag shows your latest five updates. It reads from the same public API you can use for your own
-              tools.
+              Coming soon: one script tag that shows your latest five updates. The public API behind it is ready to use
+              today.
             </p>
             <ButtonLink href="/docs/widget/install" variant="secondary">
-              Install the widget
+              Read the widget docs
             </ButtonLink>
           </div>
           <pre className="reveal overflow-x-auto rounded-2xl border border-border bg-surface-2 p-6 text-sm">

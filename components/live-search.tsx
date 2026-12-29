@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { buttonStyles } from "./button-link";
 import { EmptyState } from "./empty-state";
 import type { PostSummary } from "./post-card";
 import { Timeline } from "./timeline";
 
 const DEBOUNCE_MS = 250;
+const LIMIT = 20;
 
-type Result = { query: string; posts: PostSummary[]; failed: boolean };
+type Result = { query: string; attempt: number; posts: PostSummary[]; failed: boolean };
 
 /**
  * Client-side rendering: results change on every keystroke, so the browser fetches them.
@@ -16,6 +18,7 @@ type Result = { query: string; posts: PostSummary[]; failed: boolean };
 export function LiveSearch({ product, children }: { product?: string; children: ReactNode }) {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<Result | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const query = input.trim();
 
   useEffect(() => {
@@ -24,12 +27,12 @@ export function LiveSearch({ product, children }: { product?: string; children: 
 
     const timer = setTimeout(async () => {
       try {
-        const params = new URLSearchParams({ q: query, product: product ?? "" });
+        const params = new URLSearchParams({ q: query, product: product ?? "", limit: String(LIMIT) });
         const response = await fetch(`/api/v1/posts?${params}`, { signal: controller.signal });
         const body = await response.json();
-        setResult({ query, posts: body.success ? body.data : [], failed: !body.success });
+        setResult({ query, attempt, posts: body.success ? body.data : [], failed: !body.success });
       } catch {
-        if (!controller.signal.aborted) setResult({ query, posts: [], failed: true });
+        if (!controller.signal.aborted) setResult({ query, attempt, posts: [], failed: true });
       }
     }, DEBOUNCE_MS);
 
@@ -37,18 +40,20 @@ export function LiveSearch({ product, children }: { product?: string; children: 
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, product]);
+  }, [query, product, attempt]);
 
   function handleChange(value: string) {
     setInput(value);
     if (!value.trim()) setResult(null);
   }
 
-  const loading = query !== "" && result?.query !== query;
+  const loading = query !== "" && (result?.query !== query || result.attempt !== attempt);
 
   let status = "";
   if (loading) status = "Searching…";
-  else if (result && !result.failed) {
+  else if (result?.failed) status = "Search failed";
+  else if (result?.posts.length === LIMIT) status = `Showing the ${LIMIT} newest matches`;
+  else if (result) {
     status = `${result.posts.length} ${result.posts.length === 1 ? "update" : "updates"} found`;
   }
 
@@ -77,7 +82,12 @@ export function LiveSearch({ product, children }: { product?: string; children: 
         {!result ? (
           children
         ) : result.failed ? (
-          <EmptyState title="Search isn’t working">Check your connection, then try again.</EmptyState>
+          <EmptyState title="Search isn’t working">
+            <p className="mb-4">The updates couldn’t be loaded.</p>
+            <button type="button" onClick={() => setAttempt(attempt + 1)} disabled={loading} className={buttonStyles.secondary}>
+              Try again
+            </button>
+          </EmptyState>
         ) : result.posts.length === 0 ? (
           <EmptyState title={`No updates match “${result.query}”`}>Try a shorter or different word.</EmptyState>
         ) : (

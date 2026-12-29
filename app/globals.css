@@ -40,6 +40,14 @@
   html {
     color-scheme: light;
     scroll-padding-top: 6rem;
+    --focus: var(--signal);
+  }
+  /* The orange ring is unreadable on the hero blue. Cards on the hero go back to orange inside. */
+  .bg-hero {
+    --focus: var(--on-hero);
+  }
+  .card > * {
+    --focus: var(--signal);
   }
   html.dark {
     color-scheme: dark;
@@ -60,7 +68,7 @@
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 3px solid var(--signal);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 }
