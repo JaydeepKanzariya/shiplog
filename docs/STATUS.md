@@ -11,7 +11,7 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 | # | Branch | Scope | Target | Status |
 |---|---|---|---|---|
 | 0 | `main` | Scaffold, Tailwind, Prisma schema and client | Dec 29 | Done, pushed |
-| 1 | `feat/data-layer` | Migration, seed, `lib/` (data, Zod, errors, responses, revalidate) | Dec 29 | Next |
+| 1 | `feat/data-layer` | Migration, seed, `lib/` (data, Zod, errors, responses, revalidate) | Dec 29 | Done |
 | 2 | `feat/api` | `/api/v1` routes and Postman collection | Dec 30 | Not started |
 | 3 | `feat/public-pages` | UI base, marketing and docs (SSG), changelog (ISR), live search (CSR). First Vercel deploy | Dec 30 | Not started |
 | 4 | `feat/feedback-roadmap` | Roadmap, feedback board, upvotes | Dec 30 | Not started |
@@ -27,4 +27,4 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 
 ## Blockers
 
-- `.env` needs the two Neon connection strings (needed for the migration in phase 1)
+- None
