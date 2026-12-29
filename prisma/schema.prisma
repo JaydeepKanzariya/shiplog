@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PostType {
+  FEATURE
+  IMPROVEMENT
+  FIX
+  ANNOUNCEMENT
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum FeedbackStatus {
+  OPEN
+  PLANNED
+  IN_PROGRESS
+  SHIPPED
+  CLOSED
+}
+
+model Product {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String
+  websiteUrl  String?
+  posts       Post[]
+  feedback    Feedback[]
+  createdAt   DateTime   @default(now())
+}
+
+model Post {
+  id          String     @id @default(cuid())
+  productId   String
+  product     Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title       String
+  slug        String
+  summary     String // one-line, used in lists and the widget
+  content     String // plain text / simple markdown, paragraphs split on blank lines
+  type        PostType
+  version     String? // e.g. "v2.3.0"
+  status      PostStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([productId, slug])
+  @@index([status, publishedAt])
+}
+
+model Feedback {
+  id          String         @id @default(cuid())
+  productId   String
+  product     Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  authorName  String
+  status      FeedbackStatus @default(OPEN)
+  upvoteCount Int            @default(0)
+  votes       Upvote[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([productId, status])
+}
+
+model Upvote {
+  id         String   @id @default(cuid())
+  feedbackId String
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  voterId    String // anonymous id from an httpOnly cookie
+  createdAt  DateTime @default(now())
+
+  @@unique([feedbackId, voterId]) // one vote per visitor per request
+}
