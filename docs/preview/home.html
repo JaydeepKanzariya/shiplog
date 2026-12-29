@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipLog – UI preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F6F8;  --surface: #FFFFFF;  --surface-2: #EBEDF2;  --border: #D8DBE3;
+  --text: #15171C;  --muted: #50566A;
+  --accent: #2038D6;  --on-accent: #FFFFFF;
+  --signal: #B9400F;  /* votes only */
+  --accent-hover: #182CB0;  --accent-soft: #E9ECFB;  --signal-soft: #FCECE6;
+  --success-soft: #E6F5EC;  --warning-soft: #FBF3E2;  --danger-soft: #FBE8EE;
+  --success: #0F6E3A;  --warning: #855000;  --danger: #B0123F;
+  --hero: #1F35C7;  --on-hero: #FFFFFF;  --hero-muted: #D3D8FF;
+}
+.dark {
+  --bg: #0F1013;  --surface: #181A1F;  --surface-2: #21242B;  --border: #30343E;
+  --text: #F0F1F4;  --muted: #A3A9BA;
+  --accent: #93A2FF;  --on-accent: #0F1013;
+  --signal: #FF8552;
+  --accent-hover: #ABB7FF;  --accent-soft: #1E2547;  --signal-soft: #3A211B;
+  --success-soft: #133022;  --warning-soft: #362912;  --danger-soft: #3B1824;
+  --success: #4FD98B;  --warning: #F5BA4A;  --danger: #FF7A9C;
+  --hero: #17268F;  --on-hero: #FFFFFF;  --hero-muted: #C3CAFA;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Geist,system-ui,sans-serif}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:auto;padding-inline:24px}
+.hero{background:var(--hero);color:var(--on-hero);overflow:hidden}
+header{position:sticky;top:0;z-index:10;background:var(--hero);color:var(--on-hero);border-bottom:1px solid transparent;transition:background .25s,color .25s}
+nav{display:flex;gap:24px;align-items:center;padding-block:16px;font-weight:500}
+header.past{background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(12px);color:var(--text);border-color:var(--border)}
+.past nav a{color:var(--muted)}
+.past .ghost{color:var(--text);border-color:var(--border)}
+nav b{margin-right:auto;font:700 22px "Bricolage Grotesque",sans-serif}
+nav a{color:var(--hero-muted);text-decoration:none}
+button,.btn{font:500 15px Geist,sans-serif;border-radius:8px;border:1px solid transparent;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.ghost{background:transparent;color:var(--on-hero);border-color:var(--hero-muted)}
+.solid{background:var(--on-hero);color:var(--hero)}
+.dark .solid{color:#17268F}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:600px;padding-bottom:64px}
+h1{font-size:clamp(2.75rem,6vw,4.5rem)}
+.hero p{color:var(--hero-muted);font-size:19px;max-width:42ch;margin:20px 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.stage{perspective:1100px;height:450px;position:relative}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,-18deg)) rotateX(var(--rx,7deg));transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.rel{position:absolute;left:8%;width:84%;background:var(--surface);color:var(--text);border-radius:24px;padding:24px;border:1px solid var(--border);box-shadow:0 30px 60px -20px rgb(4 10 60/.55)}
+.rel:nth-child(1){top:270px;transform:translateZ(80px)}
+.rel:nth-child(2){top:140px;transform:translateZ(-20px) translateX(20px) scale(.96);background:var(--surface-2)}
+.rel:nth-child(3){top:0;transform:translateZ(-120px) translateX(40px) scale(.92);background:var(--surface-2)}
+.dark .rel{border-color:rgb(255 255 255/.14)}
+.rel .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.vote span{font-variant-numeric:tabular-nums}
+.ver{font-family:"Geist Mono",monospace}
+.rel h2{font-size:25px;margin:10px 0 6px}
+.rel p{color:var(--muted);font-size:15px;margin:0}
+.req{display:grid;gap:12px;padding-block:64px;max-width:760px}
+.req h2{font-size:31px;margin-bottom:8px}
+.row{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;transition:transform .25s,box-shadow .25s}
+.row:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgb(20 30 90/.35)}
+.vote{flex-direction:column;gap:0;min-width:64px;background:var(--surface-2);color:var(--text)}
+.vote[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);border-color:currentColor}
+.badge{margin-left:auto;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@media(max-width:800px){.split{grid-template-columns:1fr}.stack{transform:none}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><b>ShipLog</b><a href="#">Changelog</a><a href="#">Roadmap</a><a href="#">Docs</a><button class="ghost" id="theme">Switch theme</button></nav></header>
+<div class="hero">
+  <div class="wrap split">
+    <div>
+      <h1>Show people what you shipped.</h1>
+      <p>Publish updates, collect feature requests and let users vote on what comes next.</p>
+      <div class="actions"><a class="btn solid" href="#">Read the changelog</a><a class="btn ghost" href="#">View the docs</a></div>
+    </div>
+    <div class="stage">
+      <div class="stack">
+        <article class="rel"><div class="meta"><span>Feature</span><span class="ver">v2.3.0</span></div><h2>Dark mode is here</h2><p>Every screen now follows your system theme.</p></article>
+        <article class="rel"><div class="meta"><span>Improvement</span><span class="ver">v2.2.0</span></div><h2>Faster exports</h2><p>Large reports download in seconds.</p></article>
+        <article class="rel"><div class="meta"><span>Fix</span><span class="ver">v2.1.4</span></div><h2>Time zones corrected</h2><p>Charts match your local time.</p></article>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="wrap req">
+  <h2>Requested by users</h2>
+  <div class="row"><button class="vote" aria-pressed="true" data-n="127">▲<span>128</span></button><div><strong>Slack notifications</strong><div>Post each new release to a channel.</div></div><span class="badge" style="color:var(--accent);background:var(--accent-soft)">Planned</span></div>
+  <div class="row"><button class="vote" aria-pressed="false" data-n="86">▲<span>86</span></button><div><strong>CSV import</strong><div>Bring old release notes across.</div></div><span class="badge" style="color:var(--warning);background:var(--warning-soft)">In progress</span></div>
+  <div class="row"><button class="vote" aria-pressed="false" data-n="64">▲<span>64</span></button><div><strong>Keyboard shortcuts</strong><div>Publish without the mouse.</div></div><span class="badge" style="color:var(--success);background:var(--success-soft)">Shipped</span></div>
+</section>
+<script>
+const root=document.documentElement,stage=document.querySelector('.stage');
+new IntersectionObserver(([e])=>document.querySelector('header').classList.toggle('past',!e.isIntersecting),{rootMargin:'-80px 0px 0px'}).observe(document.querySelector('.hero'));
+const q=new URLSearchParams(location.search).get('theme');
+if(q==='dark'||(!q&&matchMedia('(prefers-color-scheme: dark)').matches))root.classList.add('dark');
+document.getElementById('theme').onclick=()=>root.classList.toggle('dark');
+if(matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference) and (min-width: 801px)').matches){
+  stage.onpointermove=e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    stage.style.setProperty('--ry',(-18+x*16)+'deg');stage.style.setProperty('--rx',(7-y*12)+'deg')};
+  stage.onpointerleave=()=>stage.removeAttribute('style');
+}
+document.querySelectorAll('.vote').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+  b.querySelector("span").textContent=+b.dataset.n+(on?1:0)});
+</script>
+</body>
+</html>
