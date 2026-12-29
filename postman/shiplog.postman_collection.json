@@ -155,6 +155,44 @@
       ]
     },
     {
+      "name": "Search treats % as text",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/posts?q=%25"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"no wildcard match\", () => pm.expect(pm.response.json().data).to.be.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search - invalid character (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/posts?q=a%00b"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"response shape\", () => pm.expect(pm.response.json().success).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Create post",
       "request": {
         "method": "POST",

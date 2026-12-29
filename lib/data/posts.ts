@@ -6,6 +6,9 @@ import type { PostStatus } from "@/generated/prisma/client";
 
 const withProduct = { product: { select: { id: true, name: true, slug: true } } } as const;
 
+/** Prisma passes `contains` to LIKE as is, so % and _ would match anything. */
+const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
+
 /** Published posts only, unless `status` says otherwise. */
 export function listPosts({ product, type, status, q, limit }: PostQuery = {}) {
   return db.post.findMany({
@@ -15,7 +18,7 @@ export function listPosts({ product, type, status, q, limit }: PostQuery = {}) {
       product: product ? { slug: product } : undefined,
       OR: q
         ? (["title", "summary", "content"] as const).map((field) => ({
-            [field]: { contains: q, mode: "insensitive" as const },
+            [field]: { contains: escapeLike(q), mode: "insensitive" as const },
           }))
         : undefined,
     },

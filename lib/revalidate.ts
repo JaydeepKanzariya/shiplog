@@ -13,6 +13,7 @@ export function revalidateFeedbackPaths(feedback: { product: { slug: string } })
 }
 
 export function revalidateProductPaths() {
-  revalidatePath("/changelog");
+  // The public navbar lists products, so every public page needs refreshing.
+  revalidatePath("/(public)", "layout");
   revalidatePath("/dashboard/products");
 }
