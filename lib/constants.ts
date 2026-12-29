@@ -2,6 +2,14 @@ export const POST_TYPES = ["FEATURE", "IMPROVEMENT", "FIX", "ANNOUNCEMENT"] as c
 export const POST_STATUSES = ["DRAFT", "PUBLISHED"] as const;
 export const FEEDBACK_STATUSES = ["OPEN", "PLANNED", "IN_PROGRESS", "SHIPPED", "CLOSED"] as const;
 
+export const FEEDBACK_STATUS_LABELS = {
+  OPEN: "Open",
+  PLANNED: "Planned",
+  IN_PROGRESS: "In progress",
+  SHIPPED: "Shipped",
+  CLOSED: "Closed",
+} as const;
+
 /** Statuses shown on the public roadmap, keyed by their URL segment. CLOSED is never public. */
 export const ROADMAP_STATUS_SLUGS = {
   open: "OPEN",
@@ -24,6 +32,8 @@ export const APP_URL = (
 
 export const NAV_LINKS = [
   { href: "/changelog", label: "Changelog" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/feedback", label: "Feedback" },
   { href: "/docs", label: "Docs" },
   { href: "/about", label: "About" },
 ];

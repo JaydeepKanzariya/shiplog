@@ -126,6 +126,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .vote-pop {
+    animation: vote-pop 350ms var(--ease-out);
+  }
+  @keyframes vote-pop {
+    from {
+      opacity: 0;
+      transform: translateY(60%) scale(0.6);
+    }
+    55% {
+      opacity: 1;
+      transform: translateY(-8%) scale(1.25);
+    }
+  }
   @supports (animation-timeline: view()) {
     .reveal {
       animation: reveal linear both;
