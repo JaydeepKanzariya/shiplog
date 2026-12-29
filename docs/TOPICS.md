@@ -34,12 +34,12 @@ This lists every topic on the class board, **Fullstack Development: Next.js**, p
 | # | Route type | Board example | ShipLog route | Why it's there | Done |
 |---|---|---|---|---|---|
 | 1 | **Static route** | `app/page.tsx` → `/` | `/`, `/about`, `/changelog`, `/docs` | Fixed pages | [x] |
-| 2 | **Nested static route** | `agents/claude/page.tsx` → `/agents/claude` | `/dashboard/posts/new`, `/dashboard/feedback` | Admin sections nested under the dashboard | [ ] |
-| 3 | **Dynamic route** | `product/[paramName]` → `/product/1`, `/product/2` | `/changelog/[product]`, `/feedback/[product]`, `/dashboard/posts/[id]/edit` | One page template, many products and posts | [ ] |
+| 2 | **Nested static route** | `agents/claude/page.tsx` → `/agents/claude` | `/dashboard/posts/new`, `/dashboard/feedback` | Admin sections nested under the dashboard | [x] |
+| 3 | **Dynamic route** | `product/[paramName]` → `/product/1`, `/product/2` | `/changelog/[product]`, `/feedback/[product]`, `/dashboard/posts/[id]/edit` | One page template, many products and posts | [x] |
 | 4 | **Multiple dynamic segments** | `docs/[category]/[sub-category]/[slug]` | `/changelog/[product]/[slug]`, e.g. `/changelog/pulse/dark-mode-is-here` | A post belongs to a product | [x] |
 | 5 | **Catch-all route** | `[...slug]`: any number of segments, at any nesting depth | `/docs/[...slug]`, e.g. `/docs/api/updates`, `/docs/widget/install` | Docs are nested to different depths | [x] |
 | 6 | **Optional catch-all route** | `[[...slug]]`: also matches the base path | `/roadmap/[[...status]]` → `/roadmap`, `/roadmap/planned`, `/roadmap/pulse/shipped` | Roadmap with optional filters | [x] |
-| 7 | **Route groups** | `(auth)`, `(main)`, `(agents)` used to organise an admin dashboard | `(marketing)`, `(public)`, `(docs)`, `(admin)`. Not part of the URL | Each area has its own layout, like real SaaS apps | [ ] |
+| 7 | **Route groups** | `(auth)`, `(main)`, `(agents)` used to organise an admin dashboard | `(marketing)`, `(public)`, `(docs)`, `(admin)`. Not part of the URL | Each area has its own layout, like real SaaS apps | [x] |
 
 ### Layouts
 The board's box drawing shows a shared layout of **header, page content and footer** wrapped around each route.
@@ -48,7 +48,7 @@ The board's box drawing shows a shared layout of **header, page content and foot
 - [x] `app/(marketing)/layout.tsx`: marketing navbar and footer
 - [x] `app/(public)/layout.tsx`: product navbar and footer
 - [x] `app/(docs)/docs/layout.tsx`: docs sidebar, with no database reads so docs stay fully static
-- [ ] `app/(admin)/dashboard/layout.tsx`: sidebar, and `dynamic = 'force-dynamic'` for every dashboard page
+- [x] `app/(admin)/dashboard/layout.tsx`: sidebar, and `dynamic = 'force-dynamic'` for every dashboard page
 
 ---
 
@@ -57,7 +57,7 @@ The board's box drawing shows a shared layout of **header, page content and foot
 | Strategy | Board definition | Board diagram | ShipLog pages | Product reason (for the viva) | Done |
 |---|---|---|---|---|---|
 | **CSR**: Client-Side Rendering | The server sends a mostly empty HTML + JS; the browser fetches data and renders the UI | Request → minimal HTML + JS → browser renders | `LiveSearch` on `/changelog`, which fetches `GET /api/v1/posts?q=` | Results change with every keystroke | [x] |
-| **SSR**: Server-Side Rendering | The server renders HTML on **every request**, then the browser hydrates it | Request → server builds the page with data → full HTML (watch the **TTFB**) | `/feedback/[product]` and all `/dashboard/*` | Personalised (the visitor's own votes) or live admin data that can't be cached | [ ] |
+| **SSR**: Server-Side Rendering | The server renders HTML on **every request**, then the browser hydrates it | Request → server builds the page with data → full HTML (watch the **TTFB**) | `/feedback/[product]` and all `/dashboard/*` | Personalised (the visitor's own votes) or live admin data that can't be cached | [x] |
 | **SSG**: Static Site Generation | HTML is generated **at build time, once**, and served fast from a CDN | Build time generates HTML for all pages → CDN | `/`, `/about`, `/docs`, `/docs/[...slug]` | Changes only when the code is redeployed | [x] |
 | **ISR**: Incremental Static Regeneration | Static, but regenerates on a timer | Cached HTML from the CDN → regenerates after **60s** | `/changelog`, `/changelog/[product]`, `/changelog/[product]/[slug]`, `/roadmap/...` | Public pages that need speed and search indexing; updates are posted now and then | [x] |
 
@@ -116,14 +116,14 @@ Use them for:
 
 | Server Action | Used by | Done |
 |---|---|---|
-| `createPostAction` | New post form | [ ] |
-| `updatePostAction` | Edit post form | [ ] |
-| `deletePostAction` | Delete button | [ ] |
-| `togglePublishAction` | Publish switch | [ ] |
-| `createProductAction` | Product form | [ ] |
+| `createPostAction` | New post form | [x] |
+| `updatePostAction` | Edit post form | [x] |
+| `deletePostAction` | Delete button | [x] |
+| `togglePublishAction` | Publish switch | [x] |
+| `createProductAction` | Product form | [x] |
 | `submitFeedbackAction` | Feature request form | [x] |
 | `toggleUpvoteAction` | Upvote button (creates the voter cookie; transaction) | [x] |
-| `updateFeedbackStatusAction` | Status dropdown in the inbox | [ ] |
+| `updateFeedbackStatusAction` | Status dropdown in the inbox | [x] |
 
 ---
 

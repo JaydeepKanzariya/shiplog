@@ -30,7 +30,7 @@ export default async function PostPage(props: Props) {
   if (!post) notFound();
 
   return (
-    <article className="mx-auto max-w-[70ch]">
+    <article className="mx-auto max-w-[70ch] wrap-anywhere">
       <Link href={`/changelog/${post.product.slug}`} className="text-accent hover:underline">
         All {post.product.name} updates
       </Link>

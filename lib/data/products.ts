@@ -20,7 +20,9 @@ export async function createProduct(input: ProductInput) {
   if (RESERVED_PRODUCT_SLUGS.includes(slug)) {
     throw new ValidationError(`"${input.name}" is reserved, choose another name`);
   }
-  if (await getProductBySlug(slug)) throw new ConflictError("A product with this name already exists");
+  // Compare names too: "Pulse Analytics" is stored under the shorter slug "pulse".
+  const taken = (await listProducts()).some((p) => p.slug === slug || slugify(p.name) === slug);
+  if (taken) throw new ConflictError("A product with this name already exists");
 
   return db.product.create({ data: { ...input, slug } });
 }

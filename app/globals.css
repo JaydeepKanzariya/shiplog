@@ -66,6 +66,7 @@
     letter-spacing: -0.02em;
     line-height: 1.15;
     text-wrap: balance;
+    overflow-wrap: anywhere; /* names and titles are typed by users */
   }
   :focus-visible {
     outline: 3px solid var(--focus);

@@ -20,7 +20,9 @@ const optionalText = <T extends z.ZodType<string, string>>(schema: T) =>
 export const productSchema = z.object({
   name: text("Name", 60),
   description: text("Description", 300),
-  websiteUrl: optionalText(z.url({ protocol: /^https?$/, error: "Enter a valid http(s) URL" })).optional(),
+  websiteUrl: optionalText(
+    z.url({ protocol: /^https?$/, error: "Enter a valid http(s) URL" }).max(200, "Website must be 200 characters or fewer"),
+  ).optional(),
 });
 
 // No defaults here: a default would silently overwrite fields on PATCH.
@@ -76,3 +78,28 @@ export type PostPatchInput = z.infer<typeof postPatchSchema>;
 export type FeedbackInput = z.infer<typeof feedbackSchema>;
 export type PostQuery = z.infer<typeof postQuerySchema>;
 export type FeedbackQuery = z.infer<typeof feedbackQuerySchema>;
+
+/** Dashboard URLs are typed by hand, so a bad filter is ignored instead of failing the page. */
+const search = z
+  .string()
+  .transform((value) => value.replaceAll("\0", "").trim()) // Postgres can't store a null character
+  .pipe(z.string().max(100))
+  .optional()
+  .catch(undefined);
+
+const slugFilter = z.string().regex(/^[a-z0-9-]+$/).optional().catch(undefined);
+
+export const postFilterSchema = z.object({
+  q: search,
+  product: slugFilter,
+  status: z.enum(POST_STATUSES).optional().catch(undefined),
+  type: z.enum(POST_TYPES).optional().catch(undefined),
+});
+
+export const feedbackFilterSchema = z.object({
+  product: slugFilter,
+  status: z.enum(FEEDBACK_STATUSES).optional().catch(undefined),
+});
+
+/** Record ids are cuids: letters and digits only. */
+export const idSchema = z.string().regex(/^[a-z0-9]{1,40}$/i, "Unknown id");

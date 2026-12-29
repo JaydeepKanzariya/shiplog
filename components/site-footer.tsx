@@ -11,6 +11,9 @@ export function SiteFooter() {
             {label}
           </Link>
         ))}
+        <Link href="/dashboard" className="py-2 hover:text-text">
+          Dashboard
+        </Link>
       </div>
     </footer>
   );

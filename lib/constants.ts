@@ -37,3 +37,12 @@ export const NAV_LINKS = [
   { href: "/docs", label: "Docs" },
   { href: "/about", label: "About" },
 ];
+
+export const POST_TYPE_LABELS = {
+  FEATURE: "Feature",
+  IMPROVEMENT: "Improvement",
+  FIX: "Fix",
+  ANNOUNCEMENT: "Announcement",
+} as const;
+
+export const POST_STATUS_LABELS = { DRAFT: "Draft", PUBLISHED: "Published" } as const;

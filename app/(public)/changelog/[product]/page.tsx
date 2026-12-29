@@ -28,7 +28,7 @@ export default async function ProductChangelogPage({ params }: Props) {
   return (
     <>
       <h1 className="text-[39px]">{product.name}</h1>
-      <p className="mt-3 text-xl text-muted">{product.description}</p>
+      <p className="mt-3 text-xl text-muted wrap-anywhere">{product.description}</p>
       {product.websiteUrl && (
         <a href={product.websiteUrl} className="mt-2 inline-block text-accent underline">
           Visit website

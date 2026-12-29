@@ -2,6 +2,7 @@
 
 import { startTransition, useOptimistic, useState } from "react";
 import { toggleUpvoteAction } from "@/actions/feedback.actions";
+import { ErrorToast } from "./error-toast";
 
 type Props = { feedbackId: string; title: string; count: number; voted: boolean };
 
@@ -44,11 +45,7 @@ export function UpvoteButton({ feedbackId, title, count, voted }: Props) {
           {vote.count}
         </span>
       </button>
-      {error && (
-        <p role="alert" className="card fixed inset-x-4 bottom-4 z-30 mx-auto max-w-sm p-4 text-danger shadow-xl">
-          {error}
-        </p>
-      )}
+      <ErrorToast message={error} />
     </>
   );
 }

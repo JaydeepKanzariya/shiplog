@@ -17,7 +17,7 @@ export type PostSummary = {
 
 export function PostCard({ post }: { post: PostSummary }) {
   return (
-    <article className="card card-lift relative p-6">
+    <article className="card card-lift relative p-6 wrap-anywhere">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
         <PostTypeBadge type={post.type} />
         <span>{post.product.name}</span>
