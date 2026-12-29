@@ -27,6 +27,8 @@ export function handleApiError(error: unknown) {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === "P2002") return fail("CONFLICT", "That record already exists", 409);
     if (error.code === "P2025") return fail("NOT_FOUND", "Record not found", 404);
+    // Postgres 22021: text it cannot store, such as a null character.
+    if (error.message.includes("22021")) return fail("VALIDATION_ERROR", "Input contains invalid characters", 400);
   }
   console.error(error);
   return fail("INTERNAL_ERROR", "Something went wrong", 500);

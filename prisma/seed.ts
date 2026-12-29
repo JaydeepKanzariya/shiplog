@@ -16,11 +16,11 @@ const products: { name: string; slug: string; description: string; posts: SeedPo
     slug: "pulse",
     description: "Product analytics dashboards for small teams.",
     posts: [
+      ["FEATURE", "v2.4.0", "Saved views", "Keep your favourite filters one click away."],
       ["FEATURE", "v2.3.0", "Dark mode is here", "Every screen now follows your system theme."],
       ["IMPROVEMENT", "v2.2.0", "Faster exports", "Large reports now download in seconds."],
       ["FIX", "v2.1.4", "Time zones corrected", "Charts now match your local time."],
       ["ANNOUNCEMENT", null, "Pulse turns one", "A look back at our first year."],
-      ["FEATURE", "v2.4.0", "Saved views", "Keep your favourite filters one click away."],
       ["FEATURE", "v2.5.0", "Funnel reports", "See where people drop off.", "DRAFT"],
     ],
     feedback: [
@@ -76,13 +76,13 @@ const DAY = 24 * 60 * 60 * 1000;
 async function main() {
   await db.product.deleteMany(); // posts, feedback and votes cascade
 
-  let age = 1;
-  for (const { posts, feedback, ...product } of products) {
+  for (const [productIndex, { posts, feedback, ...product }] of products.entries()) {
     await db.product.create({
       data: {
         ...product,
         posts: {
-          create: posts.map(([type, version, title, summary, status = "PUBLISHED"]) => ({
+          // Newest first, with the products' dates interleaved.
+          create: posts.map(([type, version, title, summary, status = "PUBLISHED"], postIndex) => ({
             type,
             version,
             title,
@@ -90,7 +90,7 @@ async function main() {
             status,
             slug: slugify(title),
             content: `${summary}\n\nThis update is part of the ${product.name} sample data.`,
-            publishedAt: status === "PUBLISHED" ? new Date(Date.now() - 3 * age++ * DAY) : null,
+            publishedAt: status === "PUBLISHED" ? new Date(Date.now() - (1 + productIndex * 3 + postIndex * 9) * DAY) : null,
           })),
         },
         feedback: {
