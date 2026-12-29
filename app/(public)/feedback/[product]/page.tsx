@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { FeedbackStatusBadge } from "@/components/feedback-status-badge";
+import { ScrollToHash } from "@/components/scroll-to-hash";
 import { UpvoteButton } from "@/components/upvote-button";
 import { getVotedIds, listFeedback } from "@/lib/data/feedback";
 import { getProductBySlug } from "@/lib/data/products";
@@ -30,7 +31,7 @@ export default async function FeedbackPage({ params }: Props) {
       {requests.map((request) => (
         // Cards slide to their new place when a vote changes the order.
         <ViewTransition key={request.id} default="none" update="auto">
-          <li id={request.id} className="card flex gap-5 p-5 target:border-accent">
+          <li id={request.id} className="card flex gap-5 p-5 target:border-accent data-highlight:border-accent">
             <UpvoteButton
               feedbackId={request.id}
               title={request.title}
@@ -43,13 +44,14 @@ export default async function FeedbackPage({ params }: Props) {
                 <FeedbackStatusBadge status={request.status} />
               </div>
               <p className="mt-2 whitespace-pre-line text-muted wrap-anywhere">{request.description}</p>
-              <p className="mt-3 text-sm text-muted">
+              <p className="mt-3 text-sm text-muted wrap-anywhere">
                 {request.authorName}, {formatDate(request.createdAt)}
               </p>
             </div>
           </li>
         </ViewTransition>
       ))}
+      <ScrollToHash />
     </ul>
   );
 }

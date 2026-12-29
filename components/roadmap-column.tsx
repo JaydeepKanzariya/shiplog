@@ -8,12 +8,12 @@ export type RoadmapItem = Feedback & { product: { name: string; slug: string } }
 export function RoadmapCard({ item }: { item: RoadmapItem }) {
   return (
     <article className="card card-lift relative p-5">
-      <h3 className="text-xl">
+      <h3 className="text-xl wrap-anywhere">
         <Link href={`/feedback/${item.product.slug}#${item.id}`} className="after:absolute after:inset-0">
           {item.title}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-3 text-muted">{item.description}</p>
+      <p className="mt-2 line-clamp-3 text-muted wrap-anywhere">{item.description}</p>
       <p className="mt-4 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
         <span>{item.product.name}</span>
         <span className="tabular-nums text-signal">

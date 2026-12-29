@@ -73,6 +73,18 @@
   }
 }
 
+/* The transition overlay would otherwise swallow a second vote. */
+/* Without this the whole page is captured as one image, and nothing on it can be clicked. */
+:root {
+  view-transition-name: none;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*) {
+  animation-duration: 250ms;
+}
+
 @utility card {
   background: var(--surface);
   border: 1px solid var(--border);

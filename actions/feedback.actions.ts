@@ -8,13 +8,11 @@ import { revalidateFeedbackPaths } from "@/lib/revalidate";
 import { feedbackSchema } from "@/lib/validations";
 import { getOrCreateVoterId } from "@/lib/voter";
 
-export async function submitFeedbackAction(
-  productId: string,
-  _previous: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+// Takes the product from a hidden field, not .bind(): a bound action in useActionState never answers
+// a form posted without JavaScript.
+export async function submitFeedbackAction(_previous: ActionState, formData: FormData): Promise<ActionState> {
   try {
-    const input = feedbackSchema.parse({ ...Object.fromEntries(formData), productId });
+    const input = feedbackSchema.parse(Object.fromEntries(formData));
     revalidateFeedbackPaths(await createFeedback(input));
     return { success: true, message: "Request sent. It’s on the board now." };
   } catch (error) {
