@@ -13,8 +13,8 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 | 0 | `main` | Scaffold, Tailwind, Prisma schema and client | Dec 29 | Done, pushed |
 | 1 | `feat/data-layer` | Migration, seed, `lib/` (data, Zod, errors, responses, revalidate) | Dec 29 | Done |
 | 2 | `feat/api` | `/api/v1` routes and Postman collection | Dec 30 | Done |
-| 3 | `feat/public-pages` | UI base, marketing and docs (SSG), changelog (ISR), live search (CSR). First Vercel deploy | Dec 30 | Built; Vercel deploy pending |
-| 4 | `feat/feedback-roadmap` | Roadmap, feedback board, upvotes | Dec 30 | Not started |
+| 3 | `feat/public-pages` | UI base, marketing and docs (SSG), changelog (ISR), live search (CSR). First Vercel deploy | Dec 30 | Done; Vercel deploy pending |
+| 4 | `feat/feedback-roadmap` | Roadmap, feedback board, upvotes | Dec 30 | Built |
 | 5 | `feat/dashboard` | Dashboard pages and Server Actions | Dec 31 | Not started |
 | 6 | `feat/widget` | `widget.js`, demo page, embed snippet | Dec 31 | Not started |
 | 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | Not started |

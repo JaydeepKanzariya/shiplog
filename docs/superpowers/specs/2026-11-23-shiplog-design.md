@@ -142,7 +142,9 @@ app/
 │  │        ├─ page.tsx                    /changelog/pulse/dark-mode-is-here
 │  │        └─ not-found.tsx
 │  ├─ roadmap/[[...status]]/page.tsx       /roadmap, /roadmap/planned, /roadmap/pulse/shipped …
-│  └─ feedback/[product]/{page,loading}.tsx /feedback/pulse
+│  └─ feedback/
+│     ├─ page.tsx                          /feedback (redirects to the first product's board)
+│     └─ [product]/{layout,loading,page}   /feedback/pulse. The layout holds the form and the 404 check
 ├─ (docs)/                                 Route group — documentation
 │  └─ docs/
 │     ├─ layout.tsx                        Docs sidebar from content/docs.ts, no database reads
@@ -179,6 +181,7 @@ examples/widget-demo/
 | `/changelog/[product]` | **Dynamic** | **ISR** with `generateStaticParams` for all products | One product's update timeline |
 | `/changelog/[product]/[slug]` | **Multiple dynamic segments** | **SSG + ISR**: `generateStaticParams` for published posts, `revalidate = 60`, `dynamicParams = true` | Read far more than written. Built ahead of time; new posts are generated on their first request. Unknown product or slug, or a draft, gives a 404 |
 | `/roadmap/[[...status]]` | **Optional catch-all** | **ISR**, `revalidate = 60` plus `generateStaticParams` | `generateStaticParams` returns the base path and the four status paths; product paths are generated on their first request. Without it, Next.js would render this dynamic route on every request. `/roadmap` shows all products and statuses; `/roadmap/planned` one status; `/roadmap/pulse` one product; `/roadmap/pulse/shipped` both. Rules in §5.1 |
+| `/feedback` | Static | **ISR** | Redirects to the first product's board, so the navbar can link to it |
 | `/feedback/[product]` | Dynamic | **SSR** (reads the `voterId` cookie with `getVoterId()`) | Must show this visitor's own "voted" state and live vote counts, which can't be cached across users |
 | `/dashboard` | Nested static | **SSR** | Live stats: counts of posts, drafts, open feedback and top-voted items |
 | `/dashboard/posts` | Nested static | **SSR**, reads `searchParams` (`?q=&product=&status=&type=`) | The admin list must be live, drafts included, filtered per request |
@@ -237,7 +240,10 @@ lib/
 ├─ validations.ts         Zod: productSchema, postSchema, postPatchSchema, feedbackSchema,
 │                         feedbackStatusSchema, list-query schemas
 ├─ api-response.ts        ok(), created(), fail(), handleApiError(), withCors()
-├─ errors.ts              NotFoundError, ConflictError, ValidationError
+├─ errors.ts              NotFoundError, ConflictError, ValidationError, describeError (shared by API and actions)
+├─ action-state.ts        ActionState type, safe to import in Client Components
+├─ action-error.ts        actionError: turns a thrown error into an ActionState
+├─ roadmap.ts             parseRoadmapSegments, roadmapPath (the rules in §5.1)
 ├─ revalidate.ts          revalidatePostPaths(post), revalidateFeedbackPaths(feedback)
 ├─ voter.ts               getVoterId() — read-only, returns null if there is no cookie; used by pages
 │                         getOrCreateVoterId() — sets an httpOnly cookie, 1-year expiry; Server Actions only

@@ -9,7 +9,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
     <>
       <SiteHeader />
       <ProductSwitcher products={products.map(({ name, slug }) => ({ name, slug }))} />
-      <main className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">{children}</main>
       <SiteFooter />
     </>
   );

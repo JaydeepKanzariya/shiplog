@@ -85,7 +85,7 @@ The release stack shows depth before any movement: the second and third cards sc
 
 ## Layout
 - **Home:** headline and actions left, release stack right; stacked on mobile. Then a sticky scroll section showing publish, vote and ship, and a live widget preview.
-- **Changelog:** timeline with a sticky date rail. **Roadmap:** three columns. **Docs and dashboard:** sidebar and content.
+- **Changelog:** timeline with a sticky date rail. **Roadmap:** four columns, one per status. **Docs and dashboard:** sidebar and content.
 
 ```
 | navbar (glass)                         theme |
@@ -107,13 +107,13 @@ Tokens: `--fast: 150ms`, `--base: 250ms`, `--slow: 600ms`, `--ease-out: cubic-be
 | Card lift | Public cards | CSS |
 | Scroll reveal | `/` and `/about` | CSS `animation-timeline: view()` behind `@supports` |
 | Page transitions | Public pages | View Transitions; progressive enhancement |
-| Vote pop and count roll | Upvote button | Motion spring, `--signal` |
+| Vote pop | Upvote button | CSS keyframes, `--signal` |
 | Pending, success, error | All forms | Button spinner and toast |
 
 ## Libraries
 | Package | For |
 |---|---|
-| `motion` | Spring, scroll and vote animation |
+| `motion` | Spring and scroll animation |
 | `lenis` | Smooth scroll on the home page |
 | `next-themes` | Theme switching |
 
