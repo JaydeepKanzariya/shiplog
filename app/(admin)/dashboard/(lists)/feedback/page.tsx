@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Form from "next/form";
-import Link from "next/link";
 import { Announcer } from "@/components/announcer";
 import { buttonStyles } from "@/components/button-link";
 import { EmptyState } from "@/components/empty-state";
+import { ClearLink, FilterForm } from "@/components/filter-form";
 import { SelectField } from "@/components/select-field";
 import { StatusSelect } from "@/components/status-select";
 import { FEEDBACK_STATUSES, FEEDBACK_STATUS_LABELS } from "@/lib/constants";
@@ -25,7 +24,7 @@ export default async function InboxPage({ searchParams }: PageProps<"/dashboard/
         Feedback inbox
       </h1>
 
-      <Form key={JSON.stringify(filters)} action="/dashboard/feedback" className="mt-6 grid gap-4 sm:grid-cols-3">
+      <FilterForm key={JSON.stringify(filters)} action="/dashboard/feedback" className="mt-6 grid gap-4 sm:grid-cols-3">
         <SelectField
           name="product"
           label="Product"
@@ -45,18 +44,16 @@ export default async function InboxPage({ searchParams }: PageProps<"/dashboard/
             Filter
           </button>
           {filtered && (
-            <Link href="/dashboard/feedback" className="flex min-h-11 items-center underline underline-offset-4">
-              Clear
-            </Link>
+            <ClearLink href="/dashboard/feedback" />
           )}
         </div>
-      </Form>
+      </FilterForm>
 
-      <p className="mt-6 text-muted">
+      <p role="status" className="mt-6 text-muted">
         {requests.length} {requests.length === 1 ? "request" : "requests"}
       </p>
 
-      <Announcer key={JSON.stringify(filters)}>
+      <Announcer key={`list-${JSON.stringify(filters)}`}>
         {requests.length ? (
           <ul className="card mt-3 divide-y divide-border">
             {requests.map((request) => (

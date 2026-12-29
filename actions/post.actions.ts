@@ -5,8 +5,7 @@ import { z } from "zod";
 import { actionError } from "@/lib/action-error";
 import type { ActionState } from "@/lib/action-state";
 import { POST_STATUSES } from "@/lib/constants";
-import { createPost, deletePost, getPostById, replacePost, setPostStatus } from "@/lib/data/posts";
-import { ConflictError, NotFoundError } from "@/lib/errors";
+import { createPost, deletePost, replacePost, setPostStatus } from "@/lib/data/posts";
 import { revalidatePostPaths } from "@/lib/revalidate";
 import { idSchema, postReplaceSchema, postSchema } from "@/lib/validations";
 import type { PostStatus } from "@/generated/prisma/enums";
@@ -18,7 +17,7 @@ export async function createPostAction(_previous: ActionState, formData: FormDat
   } catch (error) {
     return actionError(error, formData);
   }
-  redirect("/dashboard/posts");
+  redirect("/dashboard/posts?saved=1");
 }
 
 /** The id comes from a hidden field, not .bind(), so the form also works without JavaScript. */
@@ -26,17 +25,13 @@ export async function updatePostAction(_previous: ActionState, formData: FormDat
   try {
     const id = idSchema.parse(formData.get("id"));
     const input = postReplaceSchema.parse(Object.fromEntries(formData));
-    const current = await getPostById(id);
-    if (!current) throw new NotFoundError("Post not found");
     // Saving an old copy would undo whatever changed since, including a publish.
-    if (current.updatedAt.toISOString() !== formData.get("updatedAt")) {
-      throw new ConflictError("This post changed after you opened it. Copy your text, then reload the page.");
-    }
-    revalidatePostPaths(await replacePost(id, input));
+    const openedAt = z.coerce.date().parse(formData.get("updatedAt"));
+    revalidatePostPaths(await replacePost(id, input, openedAt));
   } catch (error) {
     return actionError(error, formData);
   }
-  redirect("/dashboard/posts");
+  redirect("/dashboard/posts?saved=1");
 }
 
 /** Takes the status wanted rather than flipping it, so an old tab or a repeat click can't undo a publish. */

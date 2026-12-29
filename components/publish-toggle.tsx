@@ -38,7 +38,7 @@ export function PublishToggle({ postId, title, status }: Props) {
         type="button"
         role="switch"
         aria-checked={published}
-        aria-label={`Published: ${title}`}
+        aria-label={`${POST_STATUS_LABELS[shown]}: ${title}`}
         aria-disabled={pending}
         onClick={handleClick}
         className="group flex min-h-11 w-32 cursor-pointer items-center gap-2 rounded-lg aria-disabled:opacity-60"

@@ -20,7 +20,9 @@ const optionalText = <T extends z.ZodType<string, string>>(schema: T) =>
 export const productSchema = z.object({
   name: text("Name", 60),
   description: text("Description", 300),
-  websiteUrl: optionalText(z.url({ protocol: /^https?$/, error: "Enter a valid http(s) URL" })).optional(),
+  websiteUrl: optionalText(
+    z.url({ protocol: /^https?$/, error: "Enter a valid http(s) URL" }).max(200, "Website must be 200 characters or fewer"),
+  ).optional(),
 });
 
 // No defaults here: a default would silently overwrite fields on PATCH.

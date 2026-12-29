@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { db } from "@/lib/db";
-import { NotFoundError } from "@/lib/errors";
+import { ConflictError, NotFoundError } from "@/lib/errors";
 import { isSlug, slugify, uniqueSlug } from "@/lib/slug";
 import type { PostInput, PostPatchInput, PostQuery, PostReplaceInput } from "@/lib/validations";
 import type { PostStatus } from "@/generated/prisma/client";
@@ -62,21 +62,28 @@ export async function createPost(input: PostInput) {
   });
 }
 
-/** The slug never changes, so links keep working. `publishedAt` is set on first publish only. */
-export async function updatePost(id: string, input: PostPatchInput) {
+/**
+ * The slug never changes, so links keep working. `publishedAt` is set on first publish only.
+ * With `openedAt`, saves only if the post hasn't changed since then.
+ */
+export async function updatePost(id: string, input: PostPatchInput, openedAt?: Date) {
   const current = await db.post.findUnique({ where: { id }, select: { publishedAt: true } });
   if (!current) throw new NotFoundError("Post not found");
 
   const firstPublish = input.status === "PUBLISHED" && !current.publishedAt;
-  return db.post.update({
-    where: { id },
+  // The check and the save are one query, so two saves at once can't both pass.
+  const { count } = await db.post.updateMany({
+    where: { id, updatedAt: openedAt },
     data: { ...input, publishedAt: firstPublish ? new Date() : undefined },
-    include: withProduct,
   });
+  if (!count) {
+    throw new ConflictError("This post changed after you opened it. Copy your text, then reload the page.");
+  }
+  return db.post.findUniqueOrThrow({ where: { id }, include: withProduct });
 }
 
-export function replacePost(id: string, input: PostReplaceInput) {
-  return updatePost(id, { ...input, version: input.version ?? null });
+export function replacePost(id: string, input: PostReplaceInput, openedAt?: Date) {
+  return updatePost(id, { ...input, version: input.version ?? null }, openedAt);
 }
 
 export function setPostStatus(id: string, status: PostStatus) {

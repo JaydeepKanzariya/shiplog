@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Form from "next/form";
 import Link from "next/link";
 import { ButtonLink, buttonStyles } from "@/components/button-link";
 import { DeleteButton } from "@/components/delete-button";
 import { EmptyState } from "@/components/empty-state";
+import { ClearLink, FilterForm } from "@/components/filter-form";
 import { PostTypeBadge } from "@/components/post-type-badge";
 import { PublishToggle } from "@/components/publish-toggle";
 import { SelectField } from "@/components/select-field";
@@ -16,7 +16,8 @@ import { postFilterSchema } from "@/lib/validations";
 export const metadata: Metadata = { title: "Posts" };
 
 export default async function PostsPage({ searchParams }: PageProps<"/dashboard/posts">) {
-  const filters = postFilterSchema.parse(await searchParams);
+  const params = await searchParams;
+  const filters = postFilterSchema.parse(params);
   const [posts, products] = await Promise.all([
     listPosts({ ...filters, status: filters.status ?? "all" }),
     listProducts(),
@@ -32,8 +33,14 @@ export default async function PostsPage({ searchParams }: PageProps<"/dashboard/
         <ButtonLink href="/dashboard/posts/new">New post</ButtonLink>
       </div>
 
+      {params.saved && (
+        <p role="status" className="mt-4 text-success">
+          Post saved
+        </p>
+      )}
+
       {/* A GET form, so it works without JavaScript. The key resets the fields when the URL changes. */}
-      <Form key={JSON.stringify(filters)} action="/dashboard/posts" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <FilterForm key={JSON.stringify(filters)} action="/dashboard/posts" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-4">
           <label htmlFor="q" className="mb-1.5 block font-medium">
             Search
@@ -73,12 +80,10 @@ export default async function PostsPage({ searchParams }: PageProps<"/dashboard/
             Filter
           </button>
           {filtered && (
-            <Link href="/dashboard/posts" className="flex min-h-11 items-center underline underline-offset-4">
-              Clear
-            </Link>
+            <ClearLink href="/dashboard/posts" />
           )}
         </div>
-      </Form>
+      </FilterForm>
 
       <p role="status" className="mt-6 text-muted">
         {posts.length} {posts.length === 1 ? "post" : "posts"}
