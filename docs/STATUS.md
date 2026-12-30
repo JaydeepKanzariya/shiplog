@@ -19,11 +19,11 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 | 4 | `feat/feedback-roadmap` | Roadmap, feedback board, upvotes | Dec 30 | Done |
 | 5 | `feat/dashboard` | Dashboard pages and Server Actions | Dec 31 | Done |
 | 6 | `feat/widget` | `widget.js`, demo page, embed snippet | Dec 31 | Done, checked on the live site |
-| 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | In progress: README, logo and favicon done |
+| 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | In progress: README, logo, dashboard charts and robustness fixes done; demo video left |
 
 ## Left to do
 
-1. Merge and deploy `docs/submission` (logo, favicon, docs)
+1. Check the live site after the latest deploy (Dashboard link, charts, slim footer, link previews, sitemap)
 2. Record the demo video and add its link to the README
 3. Submit
 

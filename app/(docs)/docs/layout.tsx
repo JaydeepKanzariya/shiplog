@@ -11,7 +11,7 @@ export default function DocsLayout({ children }: LayoutProps<"/docs">) {
         <aside className="max-md:order-last max-md:border-t max-md:border-border max-md:pt-8">
           <DocsSidebar />
         </aside>
-        <main className="min-w-0">{children}</main>
+        <main id="content" className="min-w-0">{children}</main>
       </div>
       <SiteFooter />
     </>

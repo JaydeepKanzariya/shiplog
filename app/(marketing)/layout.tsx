@@ -5,7 +5,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <SiteHeader />
-      <main>{children}</main>
+      <main id="content">{children}</main>
       <SiteFooter />
     </>
   );

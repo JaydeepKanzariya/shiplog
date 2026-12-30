@@ -15,7 +15,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
         <aside className="min-w-0">
           <DashboardNav />
         </aside>
-        <main className="min-w-0">{children}</main>
+        <main id="content" className="min-w-0">{children}</main>
       </div>
     </>
   );

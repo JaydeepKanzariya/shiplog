@@ -31,7 +31,7 @@ export const DOCS: Doc[] = [
         [
           ["Show updates on your website", "The widget, or `GET /api/v1/widget/{product}`"],
           ["Publish from a release script", "`POST /api/v1/posts`"],
-          ["Collect requests from your app", "`POST /api/v1/feedback`"],
+          ["Collect requests from your server", "`POST /api/v1/feedback`"],
         ],
       ),
     ],

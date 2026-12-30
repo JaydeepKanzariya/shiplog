@@ -16,7 +16,7 @@ export const getProductBySlug = cache(async (slug: string) =>
 
 export async function createProduct(input: ProductInput) {
   const slug = slugify(input.name);
-  if (!slug) throw new ValidationError("Name must contain letters or numbers");
+  if (!slug) throw new ValidationError("Name needs at least one English letter or number");
   if (RESERVED_PRODUCT_SLUGS.includes(slug)) {
     throw new ValidationError(`"${input.name}" is reserved, choose another name`);
   }
