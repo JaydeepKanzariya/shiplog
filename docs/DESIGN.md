@@ -13,7 +13,7 @@ This document is the design intent. Where the build differs:
 | Smooth scrolling with Lenis | Not built |
 | Pointer spotlight on feature cards | Not built |
 | Sticky scroll section for publish, vote and ship | A static three-step list with scroll reveal |
-| Live widget preview on `/` | Optional, not built; the code snippet is shown |
+| Live widget preview on `/` | Built: the real widget runs beside the code snippet |
 | Scroll reveal on `/about` | On `/` only |
 | Button spinner while a form is pending | The button label changes |
 | Flat dashboard with no gradients or glows | The overview has a status donut in its own `--chart-*` colours and gradient vote bars, both interactive; slices, legend rows and bars open the filtered feedback list |

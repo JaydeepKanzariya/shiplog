@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/button-link";
 import { ReleaseStack } from "@/components/release-stack";
+import { WidgetPreview } from "@/components/widget-preview";
 import { embedCode } from "@/lib/embed";
 
 const STEPS = [
@@ -47,18 +48,19 @@ export default function HomePage() {
 
       <section className="border-t border-border bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-[39px]">Put your updates on any website</h2>
             <p className="mb-7 mt-4 max-w-[52ch] text-muted">
-              One script tag shows your latest five updates.
+              One script tag shows your latest five updates. The panel here is the widget itself, with live data.
             </p>
+            <pre tabIndex={0} className="reveal mb-7 overflow-x-auto rounded-2xl border border-border bg-surface-2 p-6 text-sm">
+              <code className="font-mono">{embedCode("pulse")}</code>
+            </pre>
             <ButtonLink href="/docs/widget/install" variant="secondary">
               Read the widget docs
             </ButtonLink>
           </div>
-          <pre tabIndex={0} className="reveal overflow-x-auto rounded-2xl border border-border bg-surface-2 p-6 text-sm">
-            <code className="font-mono">{embedCode("pulse")}</code>
-          </pre>
+          <WidgetPreview product="pulse" />
         </div>
       </section>
     </>

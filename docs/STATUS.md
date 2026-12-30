@@ -29,8 +29,6 @@ Project submitted on 2026-12-30.
 - Live app: https://shiplog-sigma-six.vercel.app
 - Demo video: https://youtu.be/C7cv7NZNxc8
 
-Optional for later: the live widget preview on the home page.
-
 ## Before merging a branch
 
 - `npm run lint` and `npm run build` pass
