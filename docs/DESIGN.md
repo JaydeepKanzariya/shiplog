@@ -29,6 +29,15 @@ ShipLog shows what a team has shipped and what comes next. The audience is devel
 | `/about`, changelog, roadmap, feedback | Medium: layered cards, hover lift, page transitions |
 | Docs, dashboard | Low: fast and flat, so reading and editing stay easy |
 
+## Logo
+Three stacked layers, newest in front: the release stack as a mark.
+
+| File | Use |
+|---|---|
+| `components/logo.tsx` | Header, beside the name. White over the home hero, `--accent` elsewhere |
+| `app/icon.svg`, `app/favicon.ico` | Browser tab: white layers on an ultramarine rounded square |
+| `app/apple-icon.png` | Phone home screen, square corners |
+
 ## Colour tokens
 Roles, not hue names. Components use only these.
 

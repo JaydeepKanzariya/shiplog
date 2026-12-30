@@ -146,7 +146,7 @@ Use them for:
 - [x] Invalid JSON and Zod errors return 400
 - [x] **Prisma** and **Neon PostgreSQL**, with queries only in `lib/data/`
 - [x] Postman collection committed in `/postman`
-- [ ] `public/widget.js` works against the live API from `examples/widget-demo/index.html`, served from another origin (`npx serve examples/widget-demo -l 4000`)
+- [x] `public/widget.js` works against the live API from `examples/widget-demo/index.html`, served from another origin (`npx serve examples/widget-demo -l 4000`)
 
 ### API routes vs Server Actions (the viva answer)
 
