@@ -1,13 +1,13 @@
 # ShipLog — Design Document
 
-*Web Dev Cohort 2026 · Next.js Full Stack Project · 2026-11-23*
-*Submission deadline: 2026-12-31 23:59 · Evaluation: January 2027*
+*Next.js full-stack web app · 2026-11-23*
+*Target release: 2026-12-31 23:59*
 
 Live: https://shiplog-sigma-six.vercel.app · Progress: [STATUS.md](../../STATUS.md)
 
 ## 1. Intent
 
-A small but complete full-stack Next.js app that shows **every concept from the class tldraw board and the assignment brief**, where **each concept is there because the product really needs it**. The rubric rewards being able to explain why each choice was made, and a real product gives real answers.
+A small but complete full-stack Next.js app that uses **the full Next.js feature set**, where **each concept is there because the product really needs it**. Every choice should have a clear reason, and a real product gives real answers.
 
 **The product:** ShipLog is a product changelog and feedback platform, similar to Canny, Beamer or LaunchNotes.
 - A software team publishes **product updates** ("v2.3: dark mode is here") for one or more products.
@@ -16,17 +16,17 @@ A small but complete full-stack Next.js app that shows **every concept from the 
 - The team manages posts, feedback and products from an **admin dashboard**.
 - Any outside website can show the latest updates with an **embeddable widget** that calls ShipLog's **public API**.
 
-**Sources checked:** every image on the class tldraw board, plus the assignment brief. The board covers full-stack framework basics, file-based routing (static, nested, dynamic, multiple dynamic segments, catch-all, optional catch-all, route groups), layouts, CSR/SSR/SSG/ISR, Server vs Client Components (RSC payload, hydration), Server Actions (`"use server"`, `action={}`), and building APIs with Prisma. Nothing beyond these is required (no middleware, parallel or intercepting routes).
+**Scope:** full-stack framework basics, file-based routing (static, nested, dynamic, multiple dynamic segments, catch-all, optional catch-all, route groups), layouts, CSR/SSR/SSG/ISR, Server vs Client Components (RSC payload, hydration), Server Actions (`"use server"`, `action={}`), and building APIs with Prisma. Out of scope: middleware, parallel and intercepting routes.
 
 ## 2. Goals, non-goals and anti-goals
 
 **Goals**
-- Cover every board and brief topic (checklist in §12 and in `TOPICS.md`).
+- Cover every topic in scope (checklist in §12 and in `TOPICS.md`).
 - Give a real-world reason for each rendering strategy, documented in the README.
 - Provide a versioned REST API (`/api/v1`) with GET, POST, PUT, PATCH and DELETE, one response shape, correct status codes, and a **real outside consumer** (the widget).
 - Use Server Actions for every change made through ShipLog's own forms.
-- Deploy to Vercel, with seed data so evaluators see real content right away.
-- Write a README covering every section the brief requires, plus `.env.example` and a Postman collection.
+- Deploy to Vercel, with seed data so visitors see real content right away.
+- Write a README covering setup, routes, API and rendering, plus `.env.example` and a Postman collection.
 
 **Non-goals**
 - Authentication or user accounts. The dashboard and the API are open; this is listed as a limitation.
@@ -44,7 +44,7 @@ A small but complete full-stack Next.js app that shows **every concept from the 
 | Concern | Choice |
 |---|---|
 | Framework | Next.js latest stable (15 or 16), **App Router**, TypeScript |
-| Caching model | Classic route segment config (`revalidate`, `dynamic`, `generateStaticParams`), as taught in class. **Do not enable `cacheComponents` / `"use cache"`** |
+| Caching model | Classic route segment config (`revalidate`, `dynamic`, `generateStaticParams`); the stable, well documented model. **Do not enable `cacheComponents` / `"use cache"`** |
 | Styling | Tailwind CSS |
 | Database | PostgreSQL on Neon (free tier) |
 | ORM | Prisma 7 (8 became generally available on 2026-12-25, too new for this deadline), with the `@prisma/adapter-pg` driver adapter |
@@ -52,7 +52,7 @@ A small but complete full-stack Next.js app that shows **every concept from the 
 | Deployment | Vercel |
 | API testing | Postman collection in `/postman`, plus `requests.http` |
 
-**Prerequisites for the student:** Node.js 20+, Git with a GitHub account, a Neon account and a Vercel account.
+**Prerequisites:** Node.js 20+, Git with a GitHub account, a Neon account and a Vercel account.
 
 ## 4. Data model
 
@@ -228,7 +228,7 @@ examples/widget-demo/
 | `CopyEmbedCode` | Copies the widget `<script>` snippet to the clipboard |
 | `error.tsx` | Next.js requires error boundaries to be Client Components |
 
-The README explains this split, along with the board's RSC payload and hydration flow.
+The README explains this split, along with the RSC payload and hydration flow.
 
 ## 7. Data layer (written once, used by everything)
 
@@ -315,7 +315,7 @@ Forms that use `useActionState` pass ids in hidden fields, not with `.bind()`: i
 
 Every action validates with Zod and returns `{ success, errors?, message }` for `useActionState`. Actions never throw raw errors to the client.
 
-### API routes vs Server Actions (for the viva)
+### API routes vs Server Actions
 
 | | Server Actions | API Routes |
 |---|---|---|
@@ -326,7 +326,7 @@ Every action validates with Zod and returns `{ success, errors?, message }` for 
 | Can read cookies or redirect | Directly (`cookies()`, `redirect()`) | Through the response |
 | In ShipLog | Create, edit, publish and delete posts; products; submit feedback; upvote; change status | Widget feed, live search, full CRUD for outside clients |
 
-Both call the **same `lib/data` functions**, so the logic exists once. The rule of thumb from class: **reads use Server Components; mutations from our own UI use Server Actions; an interface for anyone else uses API routes.**
+Both call the **same `lib/data` functions**, so the logic exists once. The rule of thumb: **reads use Server Components; mutations from our own UI use Server Actions; an interface for anyone else uses API routes.**
 
 ## 10. Other parts
 
@@ -371,7 +371,7 @@ Both call the **same `lib/data` functions**, so the logic exists once. The rule 
 | API routes vs Server Actions | §9 table, README, widget demo |
 | Env variables, `.env.example` | §10 |
 
-## 13. README contents (required by the brief)
+## 13. README contents
 
 Title; overview; tech stack; features; how to run locally; env vars; database setup (Neon → migrate → seed); routes/pages table; API routes table; Server Actions table; rendering strategies with reasons (§11); concepts covered (§12); **Architecture decisions** section; folder structure; widget demo instructions; assumptions and limitations; live link; demo video link.
 
@@ -390,7 +390,7 @@ Title; overview; tech stack; features; how to run locally; env vars; database se
 
 ## 15. Assumptions and limitations
 
-- **No authentication:** anyone can open `/dashboard`, and anyone can call the API, including POST, PUT, PATCH and DELETE, and read drafts with `status=all`. In production the dashboard would sit behind auth (for example Auth.js or Neon Auth) and the API's write methods and drafts would need an API key. During evaluation, `npm run db:seed` restores the sample data if someone changes it.
+- **No authentication:** anyone can open `/dashboard`, and anyone can call the API, including POST, PUT, PATCH and DELETE, and read drafts with `status=all`. In production the dashboard would sit behind auth (for example Auth.js or Neon Auth) and the API's write methods and drafts would need an API key. If someone changes the demo data, `npm run db:seed` restores it.
 - Products can be created and listed but not edited or deleted. Posts have full CRUD.
 - Upvotes are anonymous, one per browser cookie. Clearing cookies allows another vote, which is acceptable for a demo.
 - Post content is plain text, not a rich-text editor.

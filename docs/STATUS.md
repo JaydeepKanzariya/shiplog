@@ -23,9 +23,8 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 
 ## Left to do
 
-1. Check the live site after the latest deploy (Dashboard link, charts, slim footer, link previews, sitemap)
-2. Record the demo video and add its link to the README
-3. Submit
+1. Record the demo video and add its link to the README
+2. Submit
 
 Optional, if time allows: the live widget preview on the home page.
 
