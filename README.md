@@ -4,6 +4,8 @@ A product changelog and feedback platform, like Canny or Beamer. A software team
 
 **Live:** https://shiplog-sigma-six.vercel.app
 
+**Demo video:** https://youtu.be/C7cv7NZNxc8
+
 | Try it | Link |
 |---|---|
 | Changelog | https://shiplog-sigma-six.vercel.app/changelog |
