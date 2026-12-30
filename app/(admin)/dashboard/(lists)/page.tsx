@@ -4,12 +4,15 @@ import { ButtonLink } from "@/components/button-link";
 import { EmptyState } from "@/components/empty-state";
 import { FeedbackStatusBadge } from "@/components/feedback-status-badge";
 import { StatCard } from "@/components/stat-card";
-import { getDashboardStats } from "@/lib/data/stats";
+import { StatusDonut } from "@/components/status-donut";
+import { VoteBars } from "@/components/vote-bars";
+import { getDashboardCharts, getDashboardStats } from "@/lib/data/stats";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
-  const { products, posts, drafts, openFeedback, topFeedback } = await getDashboardStats();
+  const [{ products, posts, drafts, openFeedback, topFeedback }, { requestsByStatus, votesByProduct }] =
+    await Promise.all([getDashboardStats(), getDashboardCharts()]);
 
   return (
     <>
@@ -24,6 +27,14 @@ export default async function DashboardPage() {
         <StatCard label="Drafts" value={drafts} href="/dashboard/posts?status=DRAFT" />
         <StatCard label="Open requests" value={openFeedback} href="/dashboard/feedback?status=OPEN" />
       </div>
+
+      {/* Nothing to draw until there is at least one request. */}
+      {votesByProduct.length > 0 && (
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <StatusDonut items={requestsByStatus} />
+          <VoteBars items={votesByProduct} />
+        </div>
+      )}
 
       <h2 className="mt-10 text-[25px]">Top requests</h2>
       {topFeedback.length ? (

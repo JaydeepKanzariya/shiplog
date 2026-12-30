@@ -24,10 +24,12 @@ React is a library for the UI. A "plain React" app also needs a router (React Ro
 - Public changelog per product, with live search
 - Feature requests with anonymous upvotes
 - Public roadmap, filtered by product and status
-- Dashboard: stats, post create, edit, publish and delete, feedback inbox, products
+- Dashboard: stats and charts, post create, edit, publish and delete, feedback inbox, products
 - REST API under `/api/v1`
 - Embeddable "What's new" widget
 - API and widget docs, light and dark themes
+- Link previews, `sitemap.xml` and `robots.txt`
+- Skip link and keyboard-friendly navigation
 
 ## Tech stack
 
@@ -43,7 +45,7 @@ React is a library for the UI. A "plain React" app also needs a router (React Ro
 
 ## Run it locally
 
-You need Node.js 20.19+, 22.12+ or 24+, and a [Neon](https://neon.tech) database (the free tier is enough).
+You need Node.js 20.19+, 22.13+ or 24+, and a [Neon](https://neon.tech) database (the free tier is enough).
 
 ```bash
 git clone https://github.com/JaydeepKanzariya/shiplog.git
@@ -56,6 +58,21 @@ npm run dev              # http://localhost:3000
 ```
 
 > **Warning:** `npm run db:seed` erases every product, post, request and vote in the database that `DATABASE_URL` points to, then recreates the sample data. It is safe to run again on a demo database, never on one you care about.
+
+### Servers and ports
+
+There is no separate backend: Next.js serves the pages and the API together. The database is hosted on Neon, so there is nothing to start for it.
+
+| What | Command | Address |
+|---|---|---|
+| Web and API, development | `npm run dev` | http://localhost:3000 (API under `/api/v1`) |
+| Web and API, production build | `npm run build`, then `npm run start` | http://localhost:3000 |
+| Database viewer (optional) | `npm run db:studio -- --port 5555` | http://localhost:5555 |
+| Widget demo (optional) | `npx serve examples/widget-demo -l 4000` | http://localhost:4000 |
+
+Port 3000 is the Next.js default. To use another one, run `npm run dev -- -p 3001` (the same works with `npm run start`), and set `NEXT_PUBLIC_APP_URL` to match so snippets and feed links point to it.
+
+Run one of the two web servers at a time, and press `Ctrl+C` to stop. A local app pointed at the same database as the live site changes the live data.
 
 ### Environment variables
 
@@ -134,7 +151,11 @@ Every response is `{ success, data, message }` or `{ success: false, error: { co
 | PATCH, DELETE | `/api/v1/feedback/[id]` | Change status and delete |
 | GET, OPTIONS | `/api/v1/widget/[product]` | Public feed with CORS: the latest five updates |
 
+An unknown path under `/api/v1` returns a JSON 404.
+
 Full examples are in the [API docs](https://shiplog-sigma-six.vercel.app/docs/api/updates) and the Postman collection.
+
+> The API can't delete products, and each full Postman run adds one. Don't run it against a database you want to keep clean; `npm run db:seed` removes it, along with everything else.
 
 ### Server Actions or API routes?
 

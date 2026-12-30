@@ -22,7 +22,7 @@ async function loadPost({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const post = await loadPost(props);
-  return post ? { title: post.title, description: post.summary } : {};
+  return post ? { title: post.title, description: post.summary } : { title: "Update not found" };
 }
 
 export default async function PostPage(props: Props) {

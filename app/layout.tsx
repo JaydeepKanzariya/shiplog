@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: { default: "ShipLog: show people what you shipped", template: "%s | ShipLog" },
   description: "Publish product updates, collect feature requests and let users vote on what comes next.",
+  // No title or description here, so each page's own are used in link previews.
+  openGraph: { siteName: "ShipLog", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

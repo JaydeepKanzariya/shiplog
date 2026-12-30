@@ -36,6 +36,7 @@ export const NAV_LINKS = [
   { href: "/feedback", label: "Feedback" },
   { href: "/docs", label: "Docs" },
   { href: "/about", label: "About" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export const POST_TYPE_LABELS = {

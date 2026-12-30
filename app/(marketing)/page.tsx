@@ -56,7 +56,7 @@ export default function HomePage() {
               Read the widget docs
             </ButtonLink>
           </div>
-          <pre className="reveal overflow-x-auto rounded-2xl border border-border bg-surface-2 p-6 text-sm">
+          <pre tabIndex={0} className="reveal overflow-x-auto rounded-2xl border border-border bg-surface-2 p-6 text-sm">
             <code className="font-mono">{embedCode("pulse")}</code>
           </pre>
         </div>

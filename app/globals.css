@@ -11,6 +11,8 @@
   --success-soft: #E6F5EC;  --warning-soft: #FBF3E2;  --danger-soft: #FBE8EE;
   --success: #0F6E3A;  --warning: #855000;  --danger: #B0123F;
   --hero: #1F35C7;  --on-hero: #FFFFFF;  --hero-muted: #D3D8FF;
+  --chart-open: #D6478A;  --chart-planned: #2A78D6;  --chart-progress: #E08A00;
+  --chart-shipped: #12995A;  --chart-closed: #8A90A2;
 }
 .dark {
   --bg: #0F1013;  --surface: #181A1F;  --surface-2: #21242B;  --border: #30343E;
@@ -21,6 +23,8 @@
   --success-soft: #133022;  --warning-soft: #362912;  --danger-soft: #3B1824;
   --success: #4FD98B;  --warning: #F5BA4A;  --danger: #FF7A9C;
   --hero: #17268F;  --on-hero: #FFFFFF;  --hero-muted: #C3CAFA;
+  --chart-open: #D55181;  --chart-planned: #3987E5;  --chart-progress: #C98500;
+  --chart-shipped: #199E70;  --chart-closed: #6B7286;
 }
 @theme inline {
   --color-bg: var(--bg);  --color-surface: var(--surface);  --color-surface-2: var(--surface-2);
@@ -99,6 +103,35 @@
   &:hover {
     transform: translateY(-4px);
     box-shadow: 0 18px 32px -20px rgb(10 20 90 / 0.4);
+  }
+}
+
+/* Dashboard charts */
+@utility vote-bar {
+  background: linear-gradient(to right, var(--signal), var(--chart-progress));
+  transform-origin: left;
+  transition: filter 250ms var(--ease-out);
+  :is(.group:hover) & {
+    filter: brightness(1.12) saturate(1.2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bar-grow 600ms var(--ease-out);
+  }
+}
+@utility chart-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: chart-spin 600ms var(--ease-out);
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes chart-spin {
+  from {
+    opacity: 0;
+    rotate: -90deg;
   }
 }
 

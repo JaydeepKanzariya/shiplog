@@ -13,9 +13,10 @@ This document is the design intent. Where the build differs:
 | Smooth scrolling with Lenis | Not built |
 | Pointer spotlight on feature cards | Not built |
 | Sticky scroll section for publish, vote and ship | A static three-step list with scroll reveal |
-| Live widget preview on `/` | Planned for phase 7; the code snippet is shown |
+| Live widget preview on `/` | Optional, not built; the code snippet is shown |
 | Scroll reveal on `/about` | On `/` only |
 | Button spinner while a form is pending | The button label changes |
+| Flat dashboard with no gradients or glows | The overview has a status donut in its own `--chart-*` colours and gradient vote bars, both interactive |
 | Toast for success and error on all forms | Status messages; toasts for some errors |
 
 ## Overview
@@ -37,6 +38,9 @@ Three stacked layers, newest in front: the release stack as a mark.
 | `components/logo.tsx` | Header, beside the name. White over the home hero, `--accent` elsewhere |
 | `app/icon.svg`, `app/favicon.ico` | Browser tab: white layers on an ultramarine rounded square |
 | `app/apple-icon.png` | Phone home screen, square corners |
+
+## Footer
+One slim row: logo, name and year on the left, the header’s links on the right. It stacks on narrow screens.
 
 ## Colour tokens
 Roles, not hue names. Components use only these.

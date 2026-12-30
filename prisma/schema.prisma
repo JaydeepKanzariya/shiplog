@@ -45,7 +45,7 @@ model Post {
   title       String
   slug        String
   summary     String // one-line, used in lists and the widget
-  content     String // plain text / simple markdown, paragraphs split on blank lines
+  content     String // plain text, paragraphs split on blank lines
   type        PostType
   version     String? // e.g. "v2.3.0"
   status      PostStatus @default(DRAFT)

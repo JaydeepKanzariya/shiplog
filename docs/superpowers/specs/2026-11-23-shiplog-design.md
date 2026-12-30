@@ -79,7 +79,7 @@ model Post {                         // a changelog entry
   title       String
   slug        String
   summary     String                 // one-line, used in lists and the widget
-  content     String                 // plain text / simple markdown, paragraphs split on blank lines
+  content     String                 // plain text, paragraphs split on blank lines
   type        PostType
   version     String?                // e.g. "v2.3.0"
   status      PostStatus @default(DRAFT)
@@ -164,7 +164,8 @@ app/
 │     └─ posts/
 │        ├─ new/page.tsx                   /dashboard/posts/new
 │        └─ [id]/edit/page.tsx             /dashboard/posts/abc123/edit, outside loading.tsx so it can 404
-└─ api/v1/ …                               see §8
+├─ opengraph-image.tsx, sitemap.ts, robots.ts   Link previews and search engines
+└─ api/v1/ …                               see §8, plus [...path] for a JSON 404
 public/
 └─ widget.js                               Embeddable script (vanilla JS)
 examples/widget-demo/
@@ -239,7 +240,7 @@ lib/
 │                         createPost, updatePost, replacePost, deletePost, setPostStatus
 ├─ data/feedback.ts       listFeedback(filters), createFeedback, updateFeedbackStatus,
 │                         deleteFeedback, toggleUpvote(feedbackId, voterId), getVotedIds(voterId, ids)
-├─ data/stats.ts          getDashboardStats
+├─ data/stats.ts          getDashboardStats, getDashboardCharts
 ├─ validations.ts         Zod: productSchema, postSchema, postPatchSchema, feedbackSchema,
 │                         feedbackStatusSchema, list-query schemas
 ├─ api-response.ts        ok(), created(), fail(), handleApiError(), withCors()
@@ -392,7 +393,7 @@ Title; overview; tech stack; features; how to run locally; env vars; database se
 - **No authentication:** anyone can open `/dashboard`, and anyone can call the API, including POST, PUT, PATCH and DELETE, and read drafts with `status=all`. In production the dashboard would sit behind auth (for example Auth.js or Neon Auth) and the API's write methods and drafts would need an API key. During evaluation, `npm run db:seed` restores the sample data if someone changes it.
 - Products can be created and listed but not edited or deleted. Posts have full CRUD.
 - Upvotes are anonymous, one per browser cookie. Clearing cookies allows another vote, which is acceptable for a demo.
-- Post content is plain text or simple markdown, not a rich-text editor.
+- Post content is plain text, not a rich-text editor.
 - ISR uses a 60s window, and pages also refresh right away through `revalidatePath` after changes.
 
 ## 16. Calls made by the designer
