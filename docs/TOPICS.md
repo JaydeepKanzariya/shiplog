@@ -170,9 +170,9 @@ Both call the same `lib/data` functions, so the logic exists once.
 - [x] The README lists the open dashboard and open API as limitations
 - [x] Environment variables: `.env.example` with `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_APP_URL`
 - [x] Error handling: `error.tsx`, `not-found.tsx`, `loading.tsx`, empty states
-- [ ] README has every required section (see design doc §13)
+- [x] README has every required section (see design doc §13)
 - [x] Deployed on Vercel with seed data
-- [ ] Demo video, including the widget working on the plain HTML page from another origin
+- [x] Demo video, including the widget working on the plain HTML page from another origin
 
 ---
 
@@ -199,5 +199,5 @@ Both call the same `lib/data` functions, so the logic exists once.
 | API routes with Prisma (GET, POST, PUT, PATCH, DELETE) | [x] |
 | API routes vs Server Actions | [x] |
 | Database CRUD | [x] |
-| `.env.example` and README | [ ] |
-| Deployment and demo | [ ] |
+| `.env.example` and README | [x] |
+| Deployment and demo | [x] |

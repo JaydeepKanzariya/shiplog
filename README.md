@@ -248,4 +248,4 @@ docs/         Design, status and topic checklist
 - [Project status](docs/STATUS.md)
 - [Topics checklist](docs/TOPICS.md)
 
-**Demo video:** not recorded yet.
+**Demo video:** [watch on YouTube](https://youtu.be/C7cv7NZNxc8)
