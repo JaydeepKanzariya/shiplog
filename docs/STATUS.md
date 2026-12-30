@@ -19,14 +19,17 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 | 4 | `feat/feedback-roadmap` | Roadmap, feedback board, upvotes | Dec 30 | Done |
 | 5 | `feat/dashboard` | Dashboard pages and Server Actions | Dec 31 | Done |
 | 6 | `feat/widget` | `widget.js`, demo page, embed snippet | Dec 31 | Done, checked on the live site |
-| 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | In progress: README, logo, dashboard charts and robustness fixes done; demo video left |
+| 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | Done |
 
-## Left to do
+## Submission
 
-1. Record the demo video and add its link to the README
-2. Submit
+Project submitted on 2026-12-30.
 
-Optional, if time allows: the live widget preview on the home page.
+- Repo: https://github.com/JaydeepKanzariya/shiplog
+- Live app: https://shiplog-sigma-six.vercel.app
+- Demo video: https://youtu.be/C7cv7NZNxc8
+
+Optional for later: the live widget preview on the home page.
 
 ## Before merging a branch
 
