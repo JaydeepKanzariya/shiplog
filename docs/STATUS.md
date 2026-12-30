@@ -18,14 +18,16 @@ Topic checklist: [TOPICS.md](TOPICS.md) · Full spec: [design doc](superpowers/s
 | 3 | `feat/public-pages` | UI base, marketing and docs (SSG), changelog (ISR), live search (CSR). First Vercel deploy | Dec 30 | Done, deployed to Vercel |
 | 4 | `feat/feedback-roadmap` | Roadmap, feedback board, upvotes | Dec 30 | Done |
 | 5 | `feat/dashboard` | Dashboard pages and Server Actions | Dec 31 | Done |
-| 6 | `feat/widget` | `widget.js`, demo page, embed snippet | Dec 31 | Built, not merged yet |
-| 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | In progress: README written |
+| 6 | `feat/widget` | `widget.js`, demo page, embed snippet | Dec 31 | Done, checked on the live site |
+| 7 | `docs/submission` | Loading and error states, polish, README, demo video | Dec 31 | In progress: README, logo and favicon done |
 
 ## Left to do
 
-1. Review, merge and deploy `feat/widget`
-2. Check the widget on the live site (step 6 of the [phase 6 plan](superpowers/plans/2026-12-29-widget.md))
-3. Phase 7: remaining polish, the live widget preview on the home page, demo video and its link in the README
+1. Merge and deploy `docs/submission` (logo, favicon, docs)
+2. Record the demo video and add its link to the README
+3. Submit
+
+Optional, if time allows: the live widget preview on the home page.
 
 ## Before merging a branch
 

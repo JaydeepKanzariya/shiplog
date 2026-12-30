@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "@/lib/constants";
+import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 /** On the home page the header takes the hero's colours until the hero scrolls away. */
@@ -50,7 +51,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-4 sm:px-6">
-        <Link href="/" className="mr-auto font-display text-[22px] font-bold tracking-tight">
+        <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 font-display text-[22px] font-bold tracking-tight">
+          <Logo className={overHero ? undefined : "text-accent"} />
           ShipLog
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
