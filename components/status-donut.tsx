@@ -14,7 +14,9 @@ const COLORS: Record<FeedbackStatus, string> = {
   CLOSED: "var(--chart-closed)",
 };
 
-/** A ring of requests by status. Pointing at a slice or its row shows that status in the middle. */
+const listHref = (status: FeedbackStatus) => `/dashboard/feedback?status=${status}`;
+
+/** A ring of requests by status. Pointing at a slice or its row shows that status in the middle; clicking opens its list. */
 export function StatusDonut({ items }: Props) {
   const [active, setActive] = useState<FeedbackStatus | null>(null);
   const total = items.reduce((sum, { value }) => sum + value, 0);
@@ -40,20 +42,28 @@ export function StatusDonut({ items }: Props) {
               const length = (value / total) * 100;
               const start = visible.slice(0, index).reduce((sum, item) => sum + (item.value / total) * 100, 0);
               return (
-                <circle
+                // Mouse and touch only: the drawing is hidden from screen readers, and the rows are the keyboard links.
+                <Link
                   key={status}
-                  cx="21"
-                  cy="21"
-                  r="15.915"
-                  fill="none"
-                  stroke={COLORS[status]}
-                  strokeWidth={active === status ? 8 : 6}
-                  strokeDasharray={`${length - gap} ${100 - length + gap}`}
-                  strokeDashoffset={-start}
-                  opacity={active && active !== status ? 0.3 : 1}
-                  className="transition-all duration-250"
+                  href={listHref(status)}
+                  tabIndex={-1}
+                  // Without this a click draws the focus outline as a square around the ring.
+                  className="outline-none [-webkit-tap-highlight-color:transparent]"
                   {...highlight(status)}
-                />
+                >
+                  <circle
+                    cx="21"
+                    cy="21"
+                    r="15.915"
+                    fill="none"
+                    stroke={COLORS[status]}
+                    strokeWidth={active === status ? 8 : 6}
+                    strokeDasharray={`${length - gap} ${100 - length + gap}`}
+                    strokeDashoffset={-start}
+                    opacity={active && active !== status ? 0.3 : 1}
+                    className="cursor-pointer transition-all duration-250"
+                  />
+                </Link>
               );
             })}
           </svg>
@@ -66,7 +76,7 @@ export function StatusDonut({ items }: Props) {
           {items.map(({ status, label, value }) => (
             <li key={status}>
               <Link
-                href={`/dashboard/feedback?status=${status}`}
+                href={listHref(status)}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 transition-colors hover:bg-surface-2"
                 {...highlight(status)}
               >
