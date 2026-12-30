@@ -1,4 +1,5 @@
 import { APP_URL } from "@/lib/constants";
+import { embedCode } from "@/lib/embed";
 
 type Block =
   | { type: "text"; text: string }
@@ -138,12 +139,16 @@ export const DOCS: Doc[] = [
     title: "Install the widget",
     description: "Show your latest updates on any website with one script tag.",
     blocks: [
-      text("The widget script isn’t available yet. Until it is, you can build your own from the feed, as shown in Customize the widget."),
-      text("Paste this where the updates should appear. Change `pulse` to your product’s slug."),
-      code(`<script src="${APP_URL}/widget.js" data-product="pulse" defer></script>`),
+      text("Paste this in the page body, where the updates should appear. Change `pulse` to your product’s slug."),
+      code(embedCode("pulse")),
+      text("Load the script from ShipLog, as above, rather than copying the file to your site. It finds your updates from its own address."),
       text("The widget shows the five most recent published updates and links each one to your changelog."),
       heading("How it works"),
-      text("The script calls `GET /api/v1/widget/{product}`. That endpoint allows requests from any website and is cached for 60 seconds, so a new update can take a minute to appear."),
+      text("The script calls `GET /api/v1/widget/{product}`. That endpoint allows requests from any website and is cached for 60 seconds and can serve an older copy for up to 5 more minutes, so a new update can take a few minutes to appear."),
+      heading("If nothing appears"),
+      text("Check that the slug in `data-product` is right and that the product has a published update."),
+      text("Then look for `[ShipLog widget]` in the browser console."),
+      text(`If your site has a content security policy, allow \`${new URL(APP_URL).origin}\` in both \`script-src\` and \`connect-src\`.`),
     ],
   },
   {
@@ -153,7 +158,6 @@ export const DOCS: Doc[] = [
     description: "Choose a theme, or build your own from the feed.",
     blocks: [
       heading("Options"),
-      text("These options apply once the widget script is available."),
       table(
         ["Attribute", "Value"],
         [

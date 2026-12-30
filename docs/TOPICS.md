@@ -23,7 +23,7 @@ This lists every topic on the class board, **Fullstack Development: Next.js**, p
 | Tier 1 frameworks | **Next.js**, Nuxt, SvelteKit, Remix | We use Next.js |
 | Tier 2 frameworks | TanStack Start | Mention only |
 
-- [ ] The README explains why Next.js is a full-stack framework
+- [x] The README explains why Next.js is a full-stack framework
 
 ---
 
@@ -67,8 +67,8 @@ Code markers to look for:
 - SSR: `export const dynamic = 'force-dynamic'`, or reading `cookies()` or `searchParams`.
 - CSR: `"use client"` with `useEffect` and `fetch`.
 
-- [ ] The `next build` output shows each route as planned: static, ISR with a 60s revalidate, or dynamic
-- [ ] The README has a rendering table with a **reason** for each page
+- [x] The `next build` output shows each route as planned: static, ISR with a 60s revalidate, or dynamic
+- [x] The README has a rendering table with a **reason** for each page
 
 ---
 
@@ -100,8 +100,8 @@ Use them for:
 |---|---|
 | All pages and layouts, `PostCard`, `Timeline`, `RoadmapColumn`, `StatCard`, `DocsSidebar` | `LiveSearch`, `PostForm`, `FeedbackForm`, `ProductForm`, `UpvoteButton`, `PublishToggle`, `StatusSelect`, `DeleteButton`, `CopyEmbedCode`, `error.tsx` |
 
-- [ ] `"use client"` only where the component needs to be interactive
-- [ ] The README has a section on Server vs Client Components
+- [x] `"use client"` only where the component needs to be interactive
+- [x] The README has a section on Server vs Client Components
 
 ---
 
@@ -159,19 +159,19 @@ Use them for:
 
 Both call the same `lib/data` functions, so the logic exists once.
 
-- [ ] The README explains the difference and links the widget demo
+- [x] The README explains the difference and links the widget demo
 
 ---
 
 ## 7. Assignment brief extras
 
-- [ ] Database: full create, read, update and delete for posts; submit, list, change status and delete for feedback; create and list for products; add and remove for upvotes
-- [ ] `npm run db:seed` can be re-run to reset the demo data
-- [ ] The README lists the open dashboard and open API as limitations
-- [ ] Environment variables: `.env.example` with `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_APP_URL`
-- [ ] Error handling: `error.tsx`, `not-found.tsx`, `loading.tsx`, empty states
+- [x] Database: full create, read, update and delete for posts; submit, list, change status and delete for feedback; create and list for products; add and remove for upvotes
+- [x] `npm run db:seed` can be re-run to reset the demo data
+- [x] The README lists the open dashboard and open API as limitations
+- [x] Environment variables: `.env.example` with `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_APP_URL`
+- [x] Error handling: `error.tsx`, `not-found.tsx`, `loading.tsx`, empty states
 - [ ] README has every required section (see design doc §13)
-- [ ] Deployed on Vercel with seed data
+- [x] Deployed on Vercel with seed data
 - [ ] Demo video, including the widget working on the plain HTML page from another origin
 
 ---
@@ -180,24 +180,24 @@ Both call the same `lib/data` functions, so the logic exists once.
 
 | Topic | Covered |
 |---|---|
-| Full-stack frameworks intro | [ ] |
-| Static routes | [ ] |
-| Nested static routes | [ ] |
-| Dynamic routes | [ ] |
-| Multiple dynamic segments | [ ] |
-| Catch-all routes | [ ] |
-| Optional catch-all routes | [ ] |
-| Route groups | [ ] |
-| Layouts | [ ] |
-| CSR | [ ] |
-| SSR | [ ] |
-| SSG | [ ] |
-| ISR (60s revalidate) | [ ] |
-| Server Components | [ ] |
-| Client Components (`"use client"`, hydration) | [ ] |
-| Server Actions (`"use server"`, `action={}`) | [ ] |
-| API routes with Prisma (GET, POST, PUT, PATCH, DELETE) | [ ] |
-| API routes vs Server Actions | [ ] |
-| Database CRUD | [ ] |
+| Full-stack frameworks intro | [x] |
+| Static routes | [x] |
+| Nested static routes | [x] |
+| Dynamic routes | [x] |
+| Multiple dynamic segments | [x] |
+| Catch-all routes | [x] |
+| Optional catch-all routes | [x] |
+| Route groups | [x] |
+| Layouts | [x] |
+| CSR | [x] |
+| SSR | [x] |
+| SSG | [x] |
+| ISR (60s revalidate) | [x] |
+| Server Components | [x] |
+| Client Components (`"use client"`, hydration) | [x] |
+| Server Actions (`"use server"`, `action={}`) | [x] |
+| API routes with Prisma (GET, POST, PUT, PATCH, DELETE) | [x] |
+| API routes vs Server Actions | [x] |
+| Database CRUD | [x] |
 | `.env.example` and README | [ ] |
 | Deployment and demo | [ ] |

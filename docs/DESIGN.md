@@ -4,6 +4,20 @@ version: 0.1.0
 direction: "Depth: releases as layers you move through"
 ---
 
+## Build status (2026-12-30)
+This document is the design intent. Where the build differs:
+
+| Planned | Now |
+|---|---|
+| Release stack moves through versions on scroll | Pointer tilt only |
+| Smooth scrolling with Lenis | Not built |
+| Pointer spotlight on feature cards | Not built |
+| Sticky scroll section for publish, vote and ship | A static three-step list with scroll reveal |
+| Live widget preview on `/` | Planned for phase 7; the code snippet is shown |
+| Scroll reveal on `/about` | On `/` only |
+| Button spinner while a form is pending | The button label changes |
+| Toast for success and error on all forms | Status messages; toasts for some errors |
+
 ## Overview
 ShipLog shows what a team has shipped and what comes next. The audience is developers and their users. The feel is deep, precise and responsive.
 
@@ -113,9 +127,9 @@ Tokens: `--fast: 150ms`, `--base: 250ms`, `--slow: 600ms`, `--ease-out: cubic-be
 ## Libraries
 | Package | For |
 |---|---|
-| `motion` | Spring and scroll animation |
-| `lenis` | Smooth scroll on the home page |
 | `next-themes` | Theme switching |
+
+Motion uses CSS, React `ViewTransition`, a small pointer handler for the tilt and an `IntersectionObserver` for the navbar. `motion` and `lenis` were planned but not added.
 
 No `three` or React Three Fiber. CSS 3D keeps the text real, selectable and indexable, keeps `/` static, and adds far less JavaScript.
 

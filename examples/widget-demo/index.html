@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northwind Notes, a customer of ShipLog</title>
+    <style>
+      /* Deliberately aggressive, to show that styles don't leak into or out of the widget. */
+      html { font-size: 26px; }
+      * { font-family: "Comic Sans MS", cursive !important; letter-spacing: 1px !important; }
+      body { margin: 0; padding: 16px; background: #fdf6d8; color: #3b2f00; --sl-text: red; --text: red; }
+      div { border: 3px dashed #c00 !important; }
+      a { color: #c00 !important; font-size: 2rem !important; }
+      h2, h3, p, li { text-transform: uppercase !important; }
+    </style>
+  </head>
+  <body>
+    <h1>Northwind Notes</h1>
+    <p>This plain page stands in for a customer’s website. <a href="#after">A link from this page</a></p>
+
+    <script
+      src="https://shiplog-sigma-six.vercel.app/widget.js"
+      data-product="pulse"
+      defer
+    ></script>
+
+    <p id="after">This text comes after the widget, and the page carries on as normal.</p>
+  </body>
+</html>

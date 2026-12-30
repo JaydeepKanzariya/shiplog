@@ -3,6 +3,8 @@
 *Web Dev Cohort 2026 · Next.js Full Stack Project · 2026-11-23*
 *Submission deadline: 2026-12-31 23:59 · Evaluation: January 2027*
 
+Live: https://shiplog-sigma-six.vercel.app · Progress: [STATUS.md](../../STATUS.md)
+
 ## 1. Intent
 
 A small but complete full-stack Next.js app that shows **every concept from the class tldraw board and the assignment brief**, where **each concept is there because the product really needs it**. The rubric rewards being able to explain why each choice was made, and a real product gives real answers.
@@ -125,7 +127,7 @@ model Upvote {
 
 ```
 app/
-├─ layout.tsx                              Root layout (html, body, fonts, Toaster)
+├─ layout.tsx                              Root layout (html, body, fonts, theme)
 ├─ not-found.tsx                           Global 404
 ├─ error.tsx                               Global error boundary ("use client")
 ├─ (marketing)/                            Route group — marketing pages
@@ -289,7 +291,7 @@ lib/
   3. Postman, CI scripts or a future mobile app (full CRUD).
 
 ### Embeddable widget
-- `public/widget.js` is plain JavaScript. It reads `data-product` from its own `<script>` tag and takes ShipLog's address from that tag's `src` (`new URL(document.currentScript.src).origin`), so it needs no environment variable. It fetches `{origin}/api/v1/widget/{product}` and draws a small "What's new" card with links back to the changelog.
+- `public/widget.js` is plain JavaScript. It reads `data-product` and the optional `data-theme` (`light`, `dark` or `auto`, the default) from its own `<script>` tag and takes ShipLog's address from that tag's `src` (`new URL(document.currentScript.src).origin`), so it needs no environment variable. It fetches `{origin}/api/v1/widget/{product}` and draws a small "What's new" card with links back to the changelog.
 - `examples/widget-demo/index.html` is a plain HTML page standing in for a customer's website. Its `<script>` tag uses the full URL of the deployed `widget.js`. It is kept out of `public/` on purpose: served by ShipLog itself, it would be same-origin and never test CORS. Run it with `npx serve examples/widget-demo -l 4000` and show `localhost:4000` in the demo video.
 - `/dashboard/products` shows the embed snippet for each product, with a `CopyEmbedCode` button.
 
@@ -332,7 +334,7 @@ Both call the **same `lib/data` functions**, so the logic exists once. The rule 
   - `DIRECT_URL`: Neon direct connection, used for migrations.
   - `NEXT_PUBLIC_APP_URL`: used in embed snippets and in the post URLs returned by the widget feed.
 
-  If a variable is missing, the app fails at startup with a clear message.
+  The app fails at startup with a clear message if `DATABASE_URL` is missing. `DIRECT_URL` is only needed for migrations, and `NEXT_PUBLIC_APP_URL` falls back to the Vercel address or `http://localhost:3000`.
 - **Scripts:** `dev`, `build` (`prisma generate && next build`), `start`, `lint`, `db:migrate`, `db:seed`, `db:studio`.
 - **Empty states:** every list has a friendly empty message.
 - **Accessibility:** form labels, focus styles, `aria-pressed` on the upvote button, alt text.
