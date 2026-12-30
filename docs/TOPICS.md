@@ -1,6 +1,6 @@
 # Next.js Topics Checklist: ShipLog
 
-This lists every topic on the class board, **Fullstack Development: Next.js**, plus the assignment brief, along with what each one means and **where ShipLog covers it, and why**. Use it as a checklist while building and before submitting.
+This lists every Next.js full-stack topic ShipLog is built around, plus the project requirements, along with what each one means and **where ShipLog covers it, and why**. Use it as a checklist while building and before a release.
 
 **Board outline:**
 1. Introduction to full-stack frameworks
@@ -42,7 +42,7 @@ This lists every topic on the class board, **Fullstack Development: Next.js**, p
 | 7 | **Route groups** | `(auth)`, `(main)`, `(agents)` used to organise an admin dashboard | `(marketing)`, `(public)`, `(docs)`, `(admin)`. Not part of the URL | Each area has its own layout, like real SaaS apps | [x] |
 
 ### Layouts
-The board's box drawing shows a shared layout of **header, page content and footer** wrapped around each route.
+A layout wraps each route in a shared **header, page content and footer**.
 
 - [x] Root layout `app/layout.tsx`
 - [x] `app/(marketing)/layout.tsx`: marketing navbar and footer
@@ -54,7 +54,7 @@ The board's box drawing shows a shared layout of **header, page content and foot
 
 ## 3. Rendering strategies
 
-| Strategy | Board definition | Board diagram | ShipLog pages | Product reason (for the viva) | Done |
+| Strategy | Definition | Request flow | ShipLog pages | Product reason | Done |
 |---|---|---|---|---|---|
 | **CSR**: Client-Side Rendering | The server sends a mostly empty HTML + JS; the browser fetches data and renders the UI | Request → minimal HTML + JS → browser renders | `LiveSearch` on `/changelog`, which fetches `GET /api/v1/posts?q=` | Results change with every keystroke | [x] |
 | **SSR**: Server-Side Rendering | The server renders HTML on **every request**, then the browser hydrates it | Request → server builds the page with data → full HTML (watch the **TTFB**) | `/feedback/[product]` and all `/dashboard/*` | Personalised (the visitor's own votes) or live admin data that can't be cached | [x] |
@@ -83,7 +83,7 @@ Use them for:
 3. Secure logic, keeping secrets safe
 4. Rendering content fast
 
-**Flow from the board:** user opens `/home` → Next.js runs `page.tsx` → fetches data / runs DB queries → React builds the component tree → **RSC payload** → HTML is generated and sent.
+**Flow:** user opens `/home` → Next.js runs `page.tsx` → fetches data / runs DB queries → React builds the component tree → **RSC payload** → HTML is generated and sent.
 
 ### Client Components (`"use client"`)
 > A React component that runs **in the browser**, so it can handle interaction.
@@ -94,7 +94,7 @@ Use them for:
 3. Opening modals
 4. Hooks
 
-**Flow from the board:** user opens `/home` → Next.js runs `page.tsx` → React sees a `"use client"` component → **RSC payload** → initial HTML → browser gets the **HTML, RSC payload and client JS** → React **hydrates** the page → the UI becomes interactive.
+**Flow:** user opens `/home` → Next.js runs `page.tsx` → React sees a `"use client"` component → **RSC payload** → initial HTML → browser gets the **HTML, RSC payload and client JS** → React **hydrates** the page → the UI becomes interactive.
 
 | ShipLog Server Components | ShipLog Client Components |
 |---|---|
@@ -148,7 +148,7 @@ Use them for:
 - [x] Postman collection committed in `/postman`
 - [x] `public/widget.js` works against the live API from `examples/widget-demo/index.html`, served from another origin (`npx serve examples/widget-demo -l 4000`)
 
-### API routes vs Server Actions (the viva answer)
+### API routes vs Server Actions
 
 | Server Actions | API Routes |
 |---|---|
@@ -163,7 +163,7 @@ Both call the same `lib/data` functions, so the logic exists once.
 
 ---
 
-## 7. Assignment brief extras
+## 7. Other project requirements
 
 - [x] Database: full create, read, update and delete for posts; submit, list, change status and delete for feedback; create and list for products; add and remove for upvotes
 - [x] `npm run db:seed` can be re-run to reset the demo data

@@ -4,8 +4,6 @@ A product changelog and feedback platform, like Canny or Beamer. A software team
 
 **Live:** https://shiplog-sigma-six.vercel.app
 
-Built for Web Dev Cohort 2026 (Next.js full-stack project).
-
 | Try it | Link |
 |---|---|
 | Changelog | https://shiplog-sigma-six.vercel.app/changelog |
