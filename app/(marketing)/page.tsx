@@ -1,18 +1,12 @@
 import { ButtonLink } from "@/components/button-link";
 import { ReleaseStack } from "@/components/release-stack";
-import { APP_URL } from "@/lib/constants";
+import { embedCode } from "@/lib/embed";
 
 const STEPS = [
   { title: "Publish an update", text: "Write what changed, pick a type and version, and publish. It appears on your public changelog straight away." },
   { title: "Hear what people want", text: "Users send feature requests and vote for the ones they need most. No account required." },
   { title: "Ship it and say so", text: "Move a request to planned, in progress, then shipped. The public roadmap follows along." },
 ];
-
-const SNIPPET = `<script
-  src="${APP_URL}/widget.js"
-  data-product="pulse"
-  defer
-></script>`;
 
 // SSG: nothing here changes between deploys.
 export default function HomePage() {
@@ -56,15 +50,14 @@ export default function HomePage() {
           <div>
             <h2 className="text-[39px]">Put your updates on any website</h2>
             <p className="mb-7 mt-4 max-w-[52ch] text-muted">
-              Coming soon: one script tag that shows your latest five updates. The public API behind it is ready to use
-              today.
+              One script tag shows your latest five updates.
             </p>
             <ButtonLink href="/docs/widget/install" variant="secondary">
               Read the widget docs
             </ButtonLink>
           </div>
           <pre className="reveal overflow-x-auto rounded-2xl border border-border bg-surface-2 p-6 text-sm">
-            <code className="font-mono">{SNIPPET}</code>
+            <code className="font-mono">{embedCode("pulse")}</code>
           </pre>
         </div>
       </section>

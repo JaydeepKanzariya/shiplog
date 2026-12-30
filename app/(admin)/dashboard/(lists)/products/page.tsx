@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CopyEmbedCode } from "@/components/copy-embed-code";
 import { EmptyState } from "@/components/empty-state";
 import { ProductForm } from "@/components/product-form";
 import { listProducts } from "@/lib/data/products";
+import { embedCode } from "@/lib/embed";
 
 export const metadata: Metadata = { title: "Products" };
 
@@ -17,7 +19,7 @@ export default async function ProductsPage() {
 
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
         {products.length ? (
-          <ul className="card divide-y divide-border">
+          <ul className="card min-w-0 divide-y divide-border">
             {products.map(({ id, name, slug, description, websiteUrl }) => (
               <li key={id} className="p-4">
                 <h2 className="text-xl wrap-anywhere">{name}</h2>
@@ -35,6 +37,7 @@ export default async function ProductsPage() {
                     </a>
                   )}
                 </div>
+                <CopyEmbedCode code={embedCode(slug)} productName={name} />
               </li>
             ))}
           </ul>
